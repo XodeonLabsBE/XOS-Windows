@@ -2,7 +2,7 @@
 
 ## Current status
 
-Development build `0.1.2` (status checked 2026-12-11). The current source builds in Release and all 17 automated core tests pass. This is not a stable `1.0.0` release: cross-PC acceptance, full interactive UI testing, the production-helper update test, and signed update packages remain open.
+Development build `0.1.3` (status checked 2026-12-11). The current source builds in Release and all 17 automated core tests pass. This is not a stable `1.0.0` release: cross-PC acceptance, full interactive UI testing, the production-helper update test, and signed update packages remain open.
 
 The solution source is in the repository root on GitHub `main`; the original website and release links remain in `README.md`. The XOS wiki is published separately at the repository Wiki.
 
@@ -27,12 +27,12 @@ The solution source is in the repository root on GitHub `main`; the original web
 - `dotnet build XOS.slnx --configuration Release` — passed with 0 warnings and 0 errors.
 - Supplied portable ZIP `0.1.1` — extracted to an isolated verification folder; the packaged app's `--verify-storage` check passed twice, including the second profile/settings reopen.
 - `scripts/Verify-PortableRelease.ps1` could not run because the machine's PowerShell execution policy rejected the unsigned script. Its destructive/cleanup behavior was not bypassed; the archive's documented headless storage check was run directly instead.
-- New `XOS-Portable-0.1.2-win-x64.zip` and `XOS-Source-0.1.2-Complete.zip` archives were generated from the updated source. The portable ZIP was assembled from Windows x64 publish outputs because PowerShell execution policy blocks the unsigned packaging scripts.
+- A fresh `XOS-Portable-0.1.3-win-x64.zip` was assembled from Windows x64 publish outputs. The repository packaging script is unsigned and blocked by this machine's PowerShell execution policy.
 - The compatibility analyzer reports one of four explicit states; it currently assigns only `PartiallyPortable` or `NotPortable` because XOS has no trustworthy automatic evidence for higher claims.
 - The XOS window launched from an isolated copy of the supplied ZIP, but both available computer-use interfaces rejected access with “Computer Use was not approved to use xos.” No interactive UI actions or visual acceptance results are claimed.
 - A .NET 10 SDK was installed under the local temporary directory to run the build and tests; it is not part of the project or release.
 - After the desktop changes, `dotnet build XOS.slnx --configuration Release` passed with 0 warnings and 0 errors; `dotnet test tests/XOS.Core.Tests/XOS.Core.Tests.csproj --configuration Release` passed all 17 tests.
-- The updated source targets development version `0.1.2`. The supplied `0.1.1` portable archive is unchanged; the new `0.1.2` portable ZIP passed the same two-run headless storage check.
+- The updated source targets development version `0.1.3`. The supplied `0.1.1` and published `0.1.2` archives are unchanged. `Start.bat` no longer passes a redundant root path argument, so XOS derives the portable root from its own executable folder and avoids path-alias mismatches.
 
 ## Known limitations
 
@@ -48,4 +48,4 @@ The solution source is in the repository root on GitHub `main`; the original web
 1. Manually review the new WPF top bar, dock, resizing, keyboard shortcuts, and visible actions after computer-use access is available.
 2. Generate a matching update ZIP and exercise the real updater helper through success, data preservation, failed install rollback, and restart paths. Current PowerShell execution policy blocks the repository packaging scripts.
 3. Perform PC-to-PC and different-account acceptance, USB speed and low-space checks, and browser/runtime checks on a second Windows PC.
-4. Run the repository packaging scripts in an environment that permits them, compare their output with the manually assembled 0.1.2 archive, then finish the remaining phase 9/10 acceptance work before assigning stable version 1.0.0.
+4. Run the repository packaging scripts in an environment that permits them, compare their output with the manually assembled 0.1.3 archive, then finish the remaining phase 9/10 acceptance work before assigning stable version 1.0.0.

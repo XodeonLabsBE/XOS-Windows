@@ -19,7 +19,10 @@ if not exist "%ROOT%XOS-System\." (
   exit /b 2
 )
 
-start "XOS" /wait "%ROOT%XOS.exe" --portable-root "%ROOT%"
+rem Let XOS use its executable directory as the root. Passing %~dp0 back as
+rem a command-line root can differ from AppContext.BaseDirectory when Windows
+rem launches through a drive alias, junction, or shortcut.
+start "XOS" /wait "%ROOT%XOS.exe"
 set "XOS_EXIT=%ERRORLEVEL%"
 if not "%XOS_EXIT%"=="0" (
   echo XOS closed with error code %XOS_EXIT%. See the Logs folder for details.

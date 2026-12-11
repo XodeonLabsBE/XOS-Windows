@@ -22,8 +22,6 @@ try {
         $start = [Diagnostics.ProcessStartInfo]::new((Join-Path $VerifyRoot "XOS.exe"))
         $start.UseShellExecute = $false
         $start.CreateNoWindow = $true
-        [void]$start.ArgumentList.Add("--portable-root")
-        [void]$start.ArgumentList.Add($VerifyRoot)
         [void]$start.ArgumentList.Add("--verify-storage")
         $process = [Diagnostics.Process]::Start($start)
         if (-not $process.WaitForExit(30000)) {
