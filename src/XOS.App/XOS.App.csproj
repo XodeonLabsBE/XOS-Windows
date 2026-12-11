@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\XOS.Core\XOS.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>XOS</AssemblyName>
+    <RootNamespace>XOS.App</RootNamespace>
+    <Version>0.1.2</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\xos-root.json" Link="xos-root.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\RootAssets\XOS-System\.keep" Link="XOS-System\.keep" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

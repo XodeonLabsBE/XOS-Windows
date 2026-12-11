@@ -1,0 +1,30 @@
+<Window x:Class="XOS.App.Backup.BackupManagerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="XOS backup manager" Width="650" Height="470" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="#F7FAFC" Foreground="#15232D">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <TextBlock Text="Backups on this drive" FontSize="20" FontWeight="SemiBold" Foreground="#18303E" />
+        <TextBlock Grid.Row="1" Text="A backup copy is stored on the same USB. Keep another copy elsewhere to protect against drive loss." TextWrapping="Wrap" Foreground="#7A6342" Margin="0,8,0,10" />
+        <DockPanel Grid.Row="2" Margin="0,0,0,8">
+            <Button Content="Create backup now" DockPanel.Dock="Right" Click="Create_Click" />
+            <TextBox x:Name="ArchivePathBox" Padding="7" IsReadOnly="True" TextWrapping="NoWrap" />
+        </DockPanel>
+        <DockPanel Grid.Row="3" Margin="0,0,0,8">
+            <Button Content="Choose backup..." DockPanel.Dock="Right" Click="Choose_Click" />
+            <Button Content="Verify" DockPanel.Dock="Right" Click="Verify_Click" />
+            <ComboBox x:Name="BackupListBox" DisplayMemberPath="Name" SelectionChanged="BackupListBox_SelectionChanged" />
+        </DockPanel>
+        <DockPanel Grid.Row="4" Margin="0,0,0,8">
+            <Button Content="Restore as new profile" DockPanel.Dock="Right" Click="Restore_Click" />
+            <TextBox x:Name="NewProfileNameBox" Padding="7" Text="Restored profile" />
+        </DockPanel>
+        <Border Grid.Row="5" Background="#EAF0F4" BorderBrush="#CFD9DF" BorderThickness="1" CornerRadius="8" Padding="12">
+            <TextBlock x:Name="StatusText" Text="Choose a backup or create a new one." TextWrapping="Wrap" Foreground="#354E5B" />
+        </Border>
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Open Backups folder" Click="OpenFolder_Click" /><Button Content="Close" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

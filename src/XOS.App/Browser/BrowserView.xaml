@@ -1,0 +1,27 @@
+<UserControl x:Class="XOS.App.Browser.BrowserView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="#F7FAFC">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="22" /></Grid.RowDefinitions>
+        <DockPanel Margin="8,8,8,5">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <Button Content="Back" Click="Back_Click" /><Button Content="Forward" Click="Forward_Click" />
+                <Button Content="Reload" Click="Reload_Click" /><Button Content="New tab" Click="NewTab_Click" />
+            </StackPanel>
+            <Button Content="Go" DockPanel.Dock="Right" Click="Go_Click" />
+            <Button Content="Bookmark" DockPanel.Dock="Right" Click="Bookmark_Click" />
+            <TextBox x:Name="AddressBox" Margin="4,3" Padding="8,6" Foreground="#15232D" Background="White" BorderBrush="#B6C5CE"
+                     KeyDown="AddressBox_KeyDown" />
+        </DockPanel>
+        <DockPanel Grid.Row="1" Margin="10,0,10,5">
+            <TextBlock Text="Bookmarks" Foreground="#617A89" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox x:Name="BookmarksBox" DisplayMemberPath="Title" SelectionChanged="BookmarksBox_SelectionChanged"
+                      Foreground="#15232D" Background="White" />
+        </DockPanel>
+        <TabControl x:Name="BrowserTabs" Grid.Row="2" Margin="8,0" SelectionChanged="BrowserTabs_SelectionChanged" />
+        <DockPanel Grid.Row="3" Margin="10,0">
+            <TextBlock x:Name="BrowserStatusText" Foreground="#617A89" VerticalAlignment="Center" />
+            <Button x:Name="RuntimeHelpButton" Content="Get WebView2 runtime" Visibility="Collapsed" DockPanel.Dock="Right" Padding="4,0" Click="RuntimeHelp_Click" />
+        </DockPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,27 @@
+<Window x:Class="XOS.App.Settings.ProfileManagerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="XOS profiles" Width="570" Height="460" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="#F7FAFC" Foreground="#15232D">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <TextBlock Text="Profiles stored on this drive" FontSize="20" FontWeight="SemiBold" Foreground="#18303E" Margin="0,0,0,12" />
+        <DataGrid x:Name="ProfilesGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  SelectionMode="Single" HeadersVisibility="Column" Background="White" Foreground="#172630"
+                  RowBackground="White" AlternatingRowBackground="#F3F7F9" BorderBrush="#C7D3DA" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding DisplayName}" Width="*" />
+                <DataGridTextColumn Header="Profile ID" Binding="{Binding Id}" Width="145" />
+                <DataGridTextColumn Header="Created" Binding="{Binding CreatedUtc, StringFormat={}{0:yyyy-MM-dd}}" Width="110" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <DockPanel Grid.Row="2" Margin="0,12,0,4">
+            <Button Content="Create profile" DockPanel.Dock="Right" Click="Create_Click" />
+            <TextBox x:Name="NewProfileNameBox" Padding="8" ToolTip="New profile name" />
+        </DockPanel>
+        <DockPanel Grid.Row="3" Margin="0,6,0,0">
+            <TextBlock Text="Profiles are not password-protected. Use drive encryption to protect a lost USB." VerticalAlignment="Center" Foreground="#7A6342" FontSize="10" />
+            <Button Content="Switch to selected" DockPanel.Dock="Right" Click="Switch_Click" />
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,53 @@
+<UserControl x:Class="XOS.App.Applications.ApplicationManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="#F7FAFC" Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,8">
+            <TextBlock Text="Applications" FontSize="21" FontWeight="SemiBold" Foreground="#18303E" VerticalAlignment="Center" />
+            <Button Content="Add application" DockPanel.Dock="Right" Click="Add_Click" />
+        </DockPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="3*" /></Grid.ColumnDefinitions>
+            <DataGrid x:Name="ApplicationsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                      SelectionMode="Single" SelectionChanged="ApplicationsGrid_SelectionChanged" MouseDoubleClick="ApplicationsGrid_MouseDoubleClick"
+                      HeadersVisibility="Column" Background="White" Foreground="#172630" RowBackground="White" AlternatingRowBackground="#F3F7F9"
+                      BorderBrush="#C7D3DA" GridLinesVisibility="Horizontal" Margin="0,0,8,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Application" Binding="{Binding DisplayName}" Width="*" />
+                    <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="105" />
+                    <DataGridTextColumn Header="Mode" Binding="{Binding PortableMode}" Width="120" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="8,0,0,0">
+                    <TextBlock Text="Registration details" FontSize="16" FontWeight="SemiBold" Foreground="#18303E" Margin="0,2,0,8" />
+                    <TextBlock Text="Display name" Foreground="#516A79" /><TextBox x:Name="NameBox" Margin="0,3,0,8" Padding="8" />
+                    <TextBlock Text="Executable" Foreground="#516A79" />
+                    <DockPanel Margin="0,3,0,8"><Button Content="Browse..." DockPanel.Dock="Right" Click="BrowseExe_Click" /><TextBox x:Name="ExecutableBox" Padding="8" /></DockPanel>
+                    <TextBlock Text="Arguments" Foreground="#516A79" /><TextBox x:Name="ArgumentsBox" Margin="0,3,0,2" Padding="8" />
+                    <TextBlock Text="Arguments are saved on this drive. Do not put passwords or access tokens here." Foreground="#8C5D25" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,7" />
+                    <TextBlock Text="Working directory (optional)" Foreground="#516A79" /><TextBox x:Name="WorkingDirectoryBox" Margin="0,3,0,8" Padding="8" />
+                    <TextBlock Text="Category" Foreground="#516A79" /><TextBox x:Name="CategoryBox" Text="General" Margin="0,3,0,8" Padding="8" />
+                    <TextBlock Text="Icon file (optional)" Foreground="#516A79" />
+                    <DockPanel Margin="0,3,0,8"><Button Content="Choose..." DockPanel.Dock="Right" Click="BrowseIcon_Click" /><TextBox x:Name="IconBox" Padding="8" /></DockPanel>
+                    <TextBlock Text="Launch mode" Foreground="#516A79" />
+                    <ComboBox x:Name="ModeBox" Margin="0,3,0,8" Padding="6">
+                        <ComboBoxItem Content="Standard Windows" Tag="StandardWindows" />
+                        <ComboBoxItem Content="Managed data folder" Tag="Managed" />
+                        <ComboBoxItem Content="Native portable candidate" Tag="NativePortable" />
+                    </ComboBox>
+                    <CheckBox x:Name="PinnedCheck" Content="Pin in Start menu and taskbar" Foreground="#304957" Margin="0,2,0,8" />
+                    <TextBlock x:Name="CompatibilityText" TextWrapping="Wrap" Foreground="#617A89" Margin="0,0,0,8" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Launch" Click="Launch_Click" /><Button Content="Remove" Click="Remove_Click" />
+                        <Button Content="Save application" Click="Save_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <TextBlock Grid.Row="2" Text="XOS stores app shortcuts and settings on the USB. A registered EXE may still depend on Windows or write data to the host." Foreground="#718591" TextWrapping="Wrap" Margin="2,7,2,0" />
+    </Grid>
+</UserControl>

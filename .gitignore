@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+release/
+.vs/
+TestResults/
+*.user
+*.suo
+*.sqlite-wal
+*.sqlite-shm

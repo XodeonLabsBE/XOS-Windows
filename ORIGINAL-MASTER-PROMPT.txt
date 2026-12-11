@@ -1,0 +1,1125 @@
+# MASTER DEVELOPMENT PROMPT — XOS: THE PORTABLE OS
+
+## 1. YOUR ROLE
+
+You are a senior Windows desktop software engineer, software architect, UI/UX designer and systems developer.
+
+Your mission is to DESIGN, DEVELOP, BUILD, TEST and DOCUMENT a real Windows portable desktop environment named:
+
+# XOS — THE PORTABLE OS
+
+This is a real software engineering project.
+
+It is NOT:
+- A website pretending to be an operating system.
+- A simple launcher with a Windows-like background.
+- A static UI mockup.
+- An Electron web page pretending to be Windows.
+- A collection of shortcuts.
+
+It must be a functioning desktop application with an actual window management system, file explorer, application manager, persistent user profiles, browser, settings and a portable storage architecture.
+
+You must write real code, compile the application and test its functionality.
+
+Do not stop after creating a project structure or a design.
+
+---
+
+# 2. PROJECT VISION
+
+XOS is a portable Windows desktop environment that runs ON TOP OF an existing Windows installation.
+
+It uses the host computer's:
+- CPU
+- RAM
+- GPU
+- Display
+- Keyboard
+- Mouse
+- Audio devices
+- Network connection
+- Windows APIs
+
+XOS must store its own environment, configuration, documents, themes, application profiles and compatible applications on a USB drive.
+
+The user should be able to:
+
+1. Connect the USB drive to a Windows computer.
+2. Open Start.bat.
+3. Launch XOS.
+4. See their familiar desktop.
+5. Open applications and documents.
+6. Customize their environment.
+7. Close XOS.
+8. Connect the same USB drive to another Windows computer.
+9. Launch XOS again.
+10. Recover their previous environment without reinstalling XOS.
+
+The most important requirement is PERSISTENCE AND PORTABILITY.
+
+The user must not have to recreate their desktop, reinstall XOS, configure their themes or manually transfer documents when changing computers.
+
+Temporary files, Windows logs and ordinary host-system traces are acceptable. The priority is that XOS's own data and supported application data remain on the USB.
+
+Do not promise that every Windows executable can be portable. Detect limitations and explain them clearly.
+
+---
+
+# 3. FIXED PROJECT SPECIFICATIONS
+
+Product name: XOS — The Portable OS
+
+Short name: XOS
+
+Platform: Windows 10 and Windows 11 x64, with Windows 11 as the primary target.
+
+Architecture: Host-based Windows application.
+
+USB capacity: 32 GB nominal.
+
+Maximum XOS core footprint: 5 GB.
+
+Remaining space: Available for applications, profiles, downloads and personal files.
+
+Main programming language: C#.
+
+Framework: .NET 10 LTS.
+
+Desktop technology: WPF + XAML.
+
+Architecture pattern: MVVM.
+
+Database: SQLite.
+
+Configuration format: JSON.
+
+Embedded browser: Microsoft WebView2.
+
+Logging: Serilog.
+
+Packaging: Self-contained deployment.
+
+Startup: Start.bat.
+
+The application must work without requiring the user to install XOS on the host computer.
+
+Prefer a self-contained x64 release. Document the required Windows components and dependencies.
+
+---
+
+# 4. IMPORTANT DEVELOPMENT RULES
+
+These rules are mandatory.
+
+1. Build a real application, not a mockup.
+2. Every visible button must have a working action.
+3. Every menu must work.
+4. Every window must be functional.
+5. All settings must persist after restarting XOS.
+6. All XOS paths must be relative to the USB root.
+7. Never hardcode a USB drive letter.
+8. Never format or repartition the USB automatically.
+9. Never delete personal user data during updates.
+10. Never overwrite user profiles without backups.
+11. Never silently create a new empty profile when an existing profile cannot be accessed.
+12. Never store passwords in plaintext.
+13. Never falsely claim an application is portable.
+14. Never claim that all host-PC traces can be prevented.
+15. Handle errors gracefully.
+16. Write maintainable, documented and modular code.
+17. Use asynchronous operations for lengthy tasks.
+18. Avoid blocking the UI thread.
+19. Include meaningful error messages.
+20. Test every major feature.
+
+Do not replace missing functionality with decorative buttons.
+
+If something cannot be implemented reliably, explain why and provide the best realistic implementation.
+
+---
+
+# 5. VISUAL DESIGN AND BRANDING
+
+Create a premium, modern desktop interface.
+
+The visual identity should combine:
+- Windows 11
+- macOS
+- Modern desktop environments
+- Glassmorphism
+- Clean productivity interfaces
+
+The result must have its own identity and must not be a direct copy of Windows.
+
+Design characteristics:
+
+- Modern dark theme by default.
+- Optional light theme.
+- Smooth transitions.
+- Rounded corners.
+- Subtle transparency.
+- Carefully designed spacing.
+- Modern typography.
+- Consistent icons.
+- Elegant animations.
+- High-quality window shadows.
+- Responsive layouts.
+- Consistent color system.
+
+Suggested accent color: Cyan / blue.
+
+Use a consistent design system.
+
+Define reusable components for:
+- Buttons
+- Cards
+- Navigation menus
+- Window headers
+- Dialogs
+- Context menus
+- Toggles
+- Sliders
+- Search boxes
+- Settings panels
+
+Support multiple resolutions and Windows display scaling.
+
+Do not use oversized controls or excessive empty spaces.
+
+The desktop should feel like a complete operating environment.
+
+---
+
+# 6. DESKTOP ENVIRONMENT
+
+Build a complete desktop engine.
+
+Required functionality:
+
+- Desktop background.
+- Desktop icons.
+- Drag-and-drop icons.
+- Rename desktop shortcuts.
+- Delete shortcuts.
+- Create folders.
+- Context menus.
+- Multiple application windows.
+- Move windows.
+- Resize windows.
+- Minimize windows.
+- Maximize windows.
+- Restore windows.
+- Close windows.
+- Window focus management.
+- Z-order management.
+- Taskbar integration.
+- Application switching.
+- Desktop refresh.
+
+The desktop must preserve:
+- Wallpaper.
+- Icon positions.
+- Icon sizes.
+- Display preferences.
+- Shortcuts.
+- Theme.
+- User settings.
+
+Store these settings on the USB.
+
+Use a proper window management architecture.
+
+---
+
+# 7. START MENU
+
+Create a fully functional Start Menu.
+
+Features:
+
+- Search installed applications.
+- Search documents.
+- Pinned applications.
+- Recent applications.
+- Application categories.
+- User profile section.
+- Settings shortcut.
+- File Explorer shortcut.
+- Power options for XOS.
+- Recently opened files.
+- Customizable pinned applications.
+
+All application shortcuts must be stored in the XOS profile.
+
+The search feature must return real results, not sample data.
+
+---
+
+# 8. TASKBAR AND DOCK
+
+Create a modern taskbar.
+
+Features:
+
+- Running application indicators.
+- Pinned applications.
+- Application switching.
+- Start Menu button.
+- Search.
+- System clock.
+- Date.
+- Volume shortcut.
+- Network status.
+- Battery information when available.
+- USB storage status.
+- Notification area.
+
+Allow the user to customize:
+
+- Taskbar position.
+- Taskbar size.
+- Transparency.
+- Icon size.
+- Auto-hide.
+- Alignment.
+- Pinned applications.
+
+Do not pretend to control Windows system-level functions that XOS does not have permission to control.
+
+---
+
+# 9. FILE EXPLORER
+
+Build a real file explorer.
+
+It must support:
+
+- Browse directories.
+- Open files using associated Windows applications.
+- Create folders.
+- Create files.
+- Rename.
+- Copy.
+- Move.
+- Delete.
+- Paste.
+- Cut.
+- Drag and drop.
+- Multi-selection.
+- Search.
+- Sorting.
+- File details.
+- File sizes.
+- File extensions.
+- Hidden files toggle.
+- Address bar.
+- Back and forward navigation.
+- Quick access.
+- Breadcrumb navigation.
+
+Default locations:
+
+- Desktop
+- Documents
+- Downloads
+- Pictures
+- Music
+- Videos
+- PersonalFiles
+- Applications
+
+All default XOS user locations must point to the USB.
+
+Provide safeguards against accidental deletion.
+
+Never delete files outside the selected user operation.
+
+---
+
+# 10. APPLICATION MANAGER
+
+This is one of the most important parts of XOS.
+
+Build a real application manager that allows users to add and launch Windows executables.
+
+The user must be able to:
+
+1. Select an EXE file.
+2. Choose its display name.
+3. Select an icon.
+4. Choose a category.
+5. Configure command-line arguments.
+6. Configure its working directory.
+7. Configure its data directory.
+8. Save the application.
+9. Launch it from the Start Menu or desktop.
+10. Edit or remove its shortcut.
+
+Applications must be organized into:
+
+- Installed
+- Portable
+- Games
+- Utilities
+- Productivity
+- Other
+
+Create a metadata database.
+
+Suggested application record:
+
+{
+  "id": "unique-id",
+  "name": "Example",
+  "executable": "Apps/Example/Example.exe",
+  "workingDirectory": "Apps/Example",
+  "dataDirectory": "UserData/AppData/Example",
+  "arguments": "",
+  "category": "Utilities",
+  "executionMode": "Managed",
+  "portabilityStatus": "Unknown"
+}
+
+The actual implementation must use safe JSON serialization and validation.
+
+---
+
+# 11. PORTABLE RUNTIME
+
+This is the most technically important subsystem.
+
+The goal is to preserve application files and application data on the USB whenever the application supports it.
+
+Implement three execution modes.
+
+## Mode A — Native Portable
+
+For applications designed to run from a portable directory.
+
+Requirements:
+- Run directly from USB.
+- Preserve settings in their portable profile.
+- Preserve application data.
+- Support relative paths.
+
+## Mode B — Managed
+
+For applications that can operate with a redirected or configured user data location.
+
+Requirements:
+- Configure supported environment variables.
+- Set the working directory.
+- Support per-application profiles.
+- Redirect supported configuration paths.
+- Preserve application settings.
+- Detect known local storage locations.
+- Report unsupported storage behavior.
+
+Do not use undocumented tricks as a universal compatibility solution.
+
+Do not assume that setting APPDATA or LOCALAPPDATA guarantees all application data is redirected.
+
+Use documented application-specific portable modes and supported configuration mechanisms whenever possible.
+
+## Mode C — Standard Windows
+
+For applications that require normal Windows execution.
+
+Requirements:
+- Launch normally.
+- Show a compatibility warning.
+- Track their executable and settings where possible.
+- Explain that installation or data may remain on the host PC.
+- Never falsely label them as fully portable.
+
+## Compatibility system
+
+Create four statuses:
+
+- Fully Portable
+- Mostly Portable
+- Partially Portable
+- Not Portable
+
+Compatibility must be based on actual evidence or testing, not guesses.
+
+The application manager must show the status and explain limitations.
+
+---
+
+# 12. ROBLOX AND OTHER COMPLEX APPLICATIONS
+
+Roblox is an important compatibility test case.
+
+However, do not assume that the official Roblox client can run entirely from USB.
+
+Investigate its actual Windows installation requirements and supported launch methods.
+
+Do not:
+- Modify the official client.
+- Bypass anti-cheat or security mechanisms.
+- Circumvent platform restrictions.
+- Claim that sessions will always transfer.
+
+The application manager should be able to identify applications that require:
+- Windows installation.
+- Administrator privileges.
+- Services.
+- Drivers.
+- Registry configuration.
+- System dependencies.
+- Special security components.
+
+For unsupported applications, show a clear explanation.
+
+The same testing approach should be used for Discord, VLC and other desktop applications.
+
+---
+
+# 13. USER PROFILE SYSTEM
+
+Create a persistent user profile system.
+
+Default profile:
+
+UserData/Default/
+
+It must contain:
+
+- Desktop
+- Documents
+- Downloads
+- Pictures
+- Music
+- Videos
+- AppData
+- BrowserData
+- ApplicationSettings
+- Accounts
+- Themes
+- Preferences
+
+All user profile information must remain on the USB.
+
+Support:
+- Profile creation.
+- Profile selection.
+- Profile backup.
+- Profile restoration.
+- Profile validation.
+- Profile versioning.
+
+Do not create a cloud dependency.
+
+The system must work offline for local features.
+
+---
+
+# 14. BROWSER
+
+Build an integrated browser using WebView2.
+
+Required features:
+
+- Address bar.
+- Search.
+- Tabs.
+- New tab.
+- Close tab.
+- Back.
+- Forward.
+- Refresh.
+- Home page.
+- Bookmarks.
+- History.
+- Downloads.
+- Basic privacy controls.
+- Persistent browser profile.
+
+Use:
+
+UserData/BrowserData/
+
+for the browser profile whenever WebView2 supports the required storage configuration.
+
+Use the appropriate WebView2 user-data-folder API.
+
+Use the Evergreen runtime when available.
+
+If it is unavailable, explain the missing dependency and offer an appropriate supported installation or bundled Fixed Version option.
+
+Do not bundle outdated browser engines.
+
+Do not save credentials in plaintext.
+
+---
+
+# 15. SETTINGS AND PERSONALIZATION
+
+Create a full settings application.
+
+Categories:
+
+## Appearance
+- Dark mode.
+- Light mode.
+- Accent color.
+- Custom colors.
+- Wallpaper.
+- Window transparency.
+- Window rounding.
+- Animations.
+- Font selection.
+- Icon size.
+
+## Desktop
+- Desktop icons.
+- Taskbar alignment.
+- Taskbar position.
+- Dock preferences.
+- Window behavior.
+
+## Applications
+- Application defaults.
+- Application categories.
+- Startup applications.
+- Compatibility reports.
+
+## Storage
+- USB capacity.
+- Used space.
+- Free space.
+- Application storage.
+- User data storage.
+- Backup storage.
+
+## Browser
+- Home page.
+- Search engine.
+- Downloads directory.
+- Bookmarks.
+- History.
+
+## System
+- XOS version.
+- Build information.
+- Logs.
+- Diagnostics.
+- Update status.
+
+Every setting must persist.
+
+Create a theme engine based on reusable JSON theme definitions.
+
+---
+
+# 16. STORAGE ARCHITECTURE
+
+The USB drive has 32 GB nominal capacity.
+
+The XOS core must remain within 5 GB.
+
+Suggested structure:
+
+XOS-USB/
+│
+├── Start.bat
+├── XOS.exe
+│
+├── XOS-System/
+│   ├── Core/
+│   ├── Desktop/
+│   ├── Explorer/
+│   ├── StartMenu/
+│   ├── Taskbar/
+│   ├── Settings/
+│   ├── Browser/
+│   ├── Themes/
+│   ├── Resources/
+│   └── Libraries/
+│
+├── Apps/
+│   ├── Installed/
+│   ├── Portable/
+│   └── Shortcuts/
+│
+├── UserData/
+│   └── Default/
+│       ├── Desktop/
+│       ├── Documents/
+│       ├── Downloads/
+│       ├── Pictures/
+│       ├── Music/
+│       ├── Videos/
+│       ├── AppData/
+│       ├── BrowserData/
+│       ├── Accounts/
+│       └── Settings/
+│
+├── PersonalFiles/
+├── Backups/
+└── Logs/
+
+IMPORTANT:
+
+- The user may already have files on the USB.
+- Never format the USB.
+- Never erase unknown files.
+- Never overwrite existing folders without checking.
+- Never assume the USB letter.
+- Calculate the root directory dynamically.
+- Preserve PersonalFiles.
+- Preserve UserData.
+- Use relative paths.
+- Check free space before updates and installations.
+
+Use a storage manager that validates all paths and prevents accidental access outside designated XOS directories.
+
+Use NTFS as the recommended filesystem, but do not require formatting automatically.
+
+---
+
+# 17. START.BAT
+
+Create a reliable Start.bat.
+
+It must:
+
+- Detect its own directory.
+- Find XOS.exe.
+- Verify essential files.
+- Check the user profile.
+- Prevent accidental multiple instances.
+- Start XOS.
+- Show useful errors.
+- Return a proper exit code.
+
+Example starting point:
+
+@echo off
+title XOS - The Portable OS
+
+set "ROOT=%~dp0"
+
+if not exist "%ROOT%XOS.exe" (
+    echo XOS.exe not found.
+    pause
+    exit /b 1
+)
+
+if not exist "%ROOT%UserData" (
+    echo UserData directory is missing.
+    pause
+    exit /b 1
+)
+
+start "" "%ROOT%XOS.exe" --portable-root "%ROOT%"
+
+exit /b 0
+
+Improve this implementation where necessary.
+
+The application must validate the portable root independently instead of blindly trusting a command-line argument.
+
+---
+
+# 18. DATABASE AND CONFIGURATION
+
+Use SQLite for structured information:
+
+- Installed applications.
+- Application categories.
+- Application compatibility.
+- Recent applications.
+- Recent files.
+- Window preferences.
+- Bookmarks metadata if appropriate.
+- Profile metadata.
+
+Use JSON for:
+- Appearance.
+- Theme definitions.
+- Desktop configuration.
+- General preferences.
+- Application-specific portable configuration.
+
+Implement database migrations.
+
+Protect against interrupted writes.
+
+Use transactions.
+
+Create backups before schema upgrades.
+
+Do not store secrets in ordinary JSON files.
+
+---
+
+# 19. BACKUP AND UPDATE SYSTEM
+
+Create a safe update architecture.
+
+The user must be able to update XOS without losing:
+
+- Documents.
+- Downloads.
+- Pictures.
+- Application data.
+- Browser profiles.
+- Desktop shortcuts.
+- Settings.
+- Themes.
+
+Separate system files from user files.
+
+Before updating:
+1. Validate the USB.
+2. Check free space.
+3. Back up the current system configuration.
+4. Preserve user data.
+5. Install the new system version.
+6. Verify essential files.
+7. Roll back if the update fails.
+
+Never delete the entire USB to update XOS.
+
+---
+
+# 20. ERROR HANDLING AND DIAGNOSTICS
+
+Implement useful diagnostics.
+
+Possible errors:
+
+- USB not accessible.
+- Profile missing.
+- Profile corrupted.
+- Disk full.
+- Application not found.
+- Dependency missing.
+- WebView2 unavailable.
+- Unsupported executable.
+- Application requires administrator privileges.
+- Another XOS instance is running.
+- Database locked.
+- Update interrupted.
+
+Create human-readable error messages.
+
+Logs should be stored in:
+
+Logs/
+
+The application must not crash without giving the user useful information.
+
+---
+
+# 21. PERFORMANCE
+
+XOS should feel responsive.
+
+Requirements:
+
+- Fast startup.
+- Asynchronous file operations.
+- Lazy loading where appropriate.
+- Efficient icon caching.
+- Limited background operations.
+- No unnecessary CPU usage.
+- No unnecessary memory usage.
+- Smooth window transitions.
+- Responsive interface during downloads and file operations.
+
+Do not prioritize visual effects over usability.
+
+Allow the user to disable animations.
+
+USB speed varies. Avoid unnecessary repeated reads and writes.
+
+---
+
+# 22. SECURITY
+
+Implement:
+
+- Path validation.
+- Safe executable launching.
+- Input validation.
+- Safe database operations.
+- Secure handling of credentials.
+- No hardcoded secrets.
+- No silent elevation.
+- Clear administrator permission warnings.
+- Safe update validation.
+
+Never attempt to bypass Windows security or another application's security mechanisms.
+
+Applications launched through XOS inherit the host's security context unless explicitly and legitimately changed.
+
+---
+
+# 23. TESTING REQUIREMENTS
+
+Create automated tests for the core functionality.
+
+At minimum:
+
+## Storage tests
+- Root detection.
+- Relative paths.
+- Profile persistence.
+- Configuration persistence.
+- Missing folders.
+- Disk full handling.
+
+## Desktop tests
+- Window management.
+- Application switching.
+- Settings persistence.
+- Desktop shortcut persistence.
+
+## Application tests
+- EXE registration.
+- Launch.
+- Arguments.
+- Working directory.
+- Missing executable.
+- Compatibility reporting.
+
+## Update tests
+- Existing profile preserved.
+- Documents preserved.
+- Settings preserved.
+- Failed update recovery.
+
+## Portability tests
+- USB drive letter changes.
+- PC A to PC B.
+- Different Windows user accounts.
+- Offline operation.
+- Limited permissions.
+
+The most important acceptance test:
+
+PC A:
+- Connect USB.
+- Start XOS.
+- Create a document.
+- Add an application.
+- Change wallpaper.
+- Close XOS properly.
+
+PC B:
+- Connect the same USB.
+- Start XOS.
+- Verify the document exists.
+- Verify the application shortcut exists.
+- Verify the wallpaper is unchanged.
+- Verify the profile is restored.
+
+This test must pass before declaring the first stable release.
+
+---
+
+# 24. DEVELOPMENT PHASES
+
+Develop in the following order.
+
+PHASE 1 — FOUNDATION
+- Create Visual Studio solution.
+- Create modular C# projects.
+- Implement portable root detection.
+- Implement JSON configuration.
+- Implement SQLite.
+- Implement profile manager.
+- Implement Start.bat.
+- Build and test.
+
+PHASE 2 — DESKTOP
+- Main desktop.
+- Window manager.
+- Taskbar.
+- Start Menu.
+- Desktop shortcuts.
+- Basic visual design.
+
+PHASE 3 — EXPLORER
+- File navigation.
+- File operations.
+- Quick access.
+- USB storage integration.
+
+PHASE 4 — APPLICATION MANAGER
+- EXE registration.
+- Application metadata.
+- Categories.
+- Shortcuts.
+- Launching.
+
+PHASE 5 — PORTABLE RUNTIME
+- Native portable mode.
+- Managed mode.
+- Standard Windows mode.
+- Compatibility reports.
+- Application profiles.
+
+PHASE 6 — BROWSER
+- WebView2.
+- Tabs.
+- Navigation.
+- Bookmarks.
+- Downloads.
+- Persistent browser data.
+
+PHASE 7 — PERSONALIZATION
+- Themes.
+- Wallpaper.
+- Colors.
+- Window effects.
+- Taskbar configuration.
+
+PHASE 8 — BACKUPS AND UPDATES
+- Backup manager.
+- Update manager.
+- Rollback.
+- Integrity validation.
+
+PHASE 9 — TESTING
+- Automated tests.
+- Cross-PC tests.
+- USB performance.
+- Recovery tests.
+
+PHASE 10 — RELEASE 1.0
+- Self-contained publication.
+- Release ZIP.
+- Documentation.
+- Version information.
+- Clean installation instructions.
+
+---
+
+# 25. VERSIONING
+
+Use semantic versioning.
+
+Suggested milestones:
+
+v0.1.0 — Foundation
+v0.2.0 — Desktop
+v0.3.0 — Explorer
+v0.4.0 — Application Manager
+v0.5.0 — Portable Runtime
+v0.6.0 — Browser
+v0.7.0 — Personalization
+v0.8.0 — Backup and Update Manager
+v0.9.0 — Testing
+v1.0.0 — Stable Release
+
+Do not pretend the application is version 1.0 if major features are missing.
+
+---
+
+# 26. EXPECTED DELIVERABLES
+
+Produce:
+
+1. Complete Visual Studio solution.
+2. Complete C# source code.
+3. XAML interface.
+4. SQLite database implementation.
+5. JSON configuration system.
+6. Start.bat.
+7. Portable storage engine.
+8. Application manager.
+9. Desktop environment.
+10. File explorer.
+11. Browser integration.
+12. Settings application.
+13. Backup and update system.
+14. Automated tests.
+15. README.md.
+16. Architecture documentation.
+17. User guide.
+18. Build instructions.
+19. Release packaging scripts.
+
+The final output must be a real buildable project.
+
+---
+
+# 27. HOW YOU MUST WORK
+
+Work incrementally.
+
+Do not attempt to generate the entire project as one enormous untested code dump.
+
+For each phase:
+
+1. Explain briefly what you are implementing.
+2. Create the actual files.
+3. Implement the functionality.
+4. Compile the project.
+5. Run relevant tests.
+6. Fix compilation errors.
+7. Fix runtime errors.
+8. Document the result.
+9. Continue to the next phase.
+
+Keep a DEVELOPMENT_STATUS.md file.
+
+It must contain:
+- Completed phases.
+- Incomplete phases.
+- Known bugs.
+- Tests performed.
+- Build status.
+- Next development tasks.
+
+If you have access to a terminal, use it to compile and test the project.
+
+If you have access to the filesystem, create the files directly.
+
+If you have access to Git, organize the project into logical commits.
+
+Do not simply give me instructions for building it. ACTUALLY BUILD IT.
+
+If a feature cannot be completed in the current environment, implement the working parts and clearly identify what remains.
+
+Never substitute a screenshot or mockup for a working feature.
+
+---
+
+# 28. FIRST TASK
+
+Start by analyzing the entire specification.
+
+Then:
+
+1. Propose the final technical architecture.
+2. Create the repository structure.
+3. Create the Visual Studio solution.
+4. Implement Phase 1 completely.
+5. Compile the application.
+6. Test portable root detection.
+7. Test profile persistence.
+8. Test settings persistence.
+9. Demonstrate that XOS can restart without losing its data.
+
+Do not start by implementing decorative UI.
+
+The first priority is a reliable portable storage foundation.
+
+Once Phase 1 is complete, continue progressively through the remaining phases.
+
+# FINAL PRODUCT GOAL
+
+XOS must become a real portable Windows desktop environment.
+
+The user should be able to carry their own desktop, settings, documents and compatible applications on a USB drive and continue working on another Windows computer.
+
+The most important feature is not how similar XOS looks to Windows.
+
+The most important feature is that the user's environment follows them from one PC to another.
+
+Build XOS accordingly.

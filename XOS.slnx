@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/XOS.App/XOS.App.csproj" />
+    <Project Path="src/XOS.Core/XOS.Core.csproj" />
+    <Project Path="src/XOS.Updater/XOS.Updater.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/XOS.Core.Tests/XOS.Core.Tests.csproj" />
+  </Folder>
+</Solution>

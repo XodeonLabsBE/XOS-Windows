@@ -1,0 +1,142 @@
+<Window x:Class="XOS.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="XOS - The Portable OS" WindowStyle="None" ResizeMode="CanResize"
+        WindowState="Maximized" MinWidth="1000" MinHeight="640" Background="#0C1721" Foreground="#F3F8FC"
+        AllowDrop="True" Drop="Desktop_Drop" DragOver="Desktop_DragOver"
+        PreviewKeyDown="MainWindow_PreviewKeyDown">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="44" ResizeBorderThickness="8" GlassFrameThickness="0"
+                            CornerRadius="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#F3F8FC" />
+            <Setter Property="Background" Value="#263A49" />
+            <Setter Property="BorderBrush" Value="#3A566A" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}"
+                                RenderTransformOrigin="0.5,0.5">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#35546A" />
+                                <Setter TargetName="ButtonBorder" Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="1.06" ScaleY="1.06" /></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="#087EAA" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="ShellRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="86" />
+        </Grid.RowDefinitions>
+        <Grid x:Name="DesktopArea" Grid.Row="0" ClipToBounds="True" AllowDrop="True">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="54" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border x:Name="DesktopBackground" Grid.RowSpan="2" Background="#0F1B25" />
+            <Canvas x:Name="IconsCanvas" Grid.Row="1" Panel.ZIndex="1" />
+            <Canvas x:Name="WindowCanvas" Grid.Row="1" Panel.ZIndex="10" ClipToBounds="True" />
+            <Border x:Name="TopMenuBar" Grid.Row="0" Panel.ZIndex="90" Height="42" Margin="14,8,14,4"
+                    Background="#E51A2A36" BorderBrush="#426077" BorderThickness="1" CornerRadius="16" Padding="10,3">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="✦ XOS" FontWeight="Bold" Padding="10,4" Margin="1" Click="Start_Click" ToolTip="Open Start (Ctrl+Alt+S)" />
+                        <Button Content="Files" Padding="9,4" Margin="1" Click="Explorer_Click" ToolTip="Open XOS files (Ctrl+Alt+E)" />
+                        <Button Content="Apps" Padding="9,4" Margin="1" Click="Applications_Click" ToolTip="Open application manager" />
+                        <Button Content="Browser" Padding="9,4" Margin="1" Click="Browser_Click" ToolTip="Open XOS Browser (Ctrl+Alt+B)" />
+                        <Button Content="Settings" Padding="9,4" Margin="1" Click="Settings_Click" ToolTip="Open XOS settings (F1)" />
+                    </StackPanel>
+                    <TextBlock x:Name="ActiveWindowText" Grid.Column="1" Text="XOS Desktop" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" Foreground="#D5E4ED" FontWeight="SemiBold" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="BatteryButton" Content="Battery" Padding="7,4" Margin="1" Click="Battery_Click" ToolTip="Host battery status" />
+                        <Button x:Name="NetworkButton" Content="Network" Padding="7,4" Margin="1" Click="Network_Click" ToolTip="Open Windows network settings" />
+                        <Button Content="Volume" Padding="7,4" Margin="1" Click="Volume_Click" ToolTip="Open Windows volume mixer" />
+                        <TextBlock x:Name="DriveStatusText" Margin="7,0" VerticalAlignment="Center" Foreground="#C5D5E0" />
+                        <StackPanel Margin="5,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="ClockText" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                            <TextBlock x:Name="DateText" HorizontalAlignment="Right" Foreground="#9FB3C2" FontSize="10" />
+                        </StackPanel>
+                        <Button Content="—" Padding="8,4" Margin="1" Click="WindowMinimize_Click" ToolTip="Minimize XOS" />
+                        <Button x:Name="WindowRestoreButton" Content="□" Padding="8,4" Margin="1" Click="WindowRestore_Click" ToolTip="Restore XOS" />
+                        <Button Content="×" Padding="8,4" Margin="1" Click="Exit_Click" ToolTip="Exit XOS" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border x:Name="StartPanel" Grid.Row="1" Panel.ZIndex="100" Width="430" Height="560"
+                    HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="14,0,0,14"
+                    Background="#F11A2B38" BorderBrush="#44627A" BorderThickness="1" CornerRadius="18"
+                    Padding="18" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <DockPanel>
+                        <TextBlock x:Name="ProfileNameText" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button Content="X" Padding="8,4" DockPanel.Dock="Right" Click="CloseStart_Click" />
+                    </DockPanel>
+                    <TextBox x:Name="StartSearchBox" Grid.Row="1" Margin="0,14,0,8" Height="38" Padding="12,7"
+                             Background="#223746" Foreground="White" BorderBrush="#48677D" BorderThickness="1"
+                             TextChanged="StartSearchBox_TextChanged" ToolTip="Search apps and files on this drive" />
+                    <TextBlock Grid.Row="2" Text="Pinned apps and search results" Foreground="#A5B9C8" Margin="0,3,0,5" />
+                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <WrapPanel x:Name="PinnedAppsPanel" Margin="0,0,0,8" />
+                            <StackPanel x:Name="StartResultsPanel" />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <DockPanel Grid.Row="4" Margin="0,12,0,0">
+                        <Button Content="Settings" Click="Settings_Click" />
+                        <Button Content="Restart XOS" Click="Restart_Click" />
+                        <Button Content="Exit XOS" DockPanel.Dock="Right" Click="Exit_Click" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <Border x:Name="TaskbarBorder" Grid.Row="1" Background="#E51A2A36" BorderBrush="#55758A" BorderThickness="1"
+                CornerRadius="22" Padding="8,4" Margin="0,0,0,10" HorizontalAlignment="Center" VerticalAlignment="Center"
+                MouseEnter="TaskbarBorder_MouseEnter" MouseLeave="TaskbarBorder_MouseLeave">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="22" ShadowDepth="7" Opacity="0.35" Color="#000000" />
+            </Border.Effect>
+            <DockPanel LastChildFill="True">
+                <Button x:Name="StartDockButton" Content="✦" FontSize="22" FontWeight="Bold" Width="52" Height="54" Padding="5" Margin="3,1" Click="Start_Click" ToolTip="Start menu" />
+                <Button x:Name="FilesDockButton" Content="▣" FontSize="22" Width="52" Height="54" Padding="5" Margin="3,1" Click="Explorer_Click" ToolTip="Open file explorer" />
+                <Button x:Name="AppsDockButton" Content="▦" FontSize="22" Width="52" Height="54" Padding="5" Margin="3,1" Click="Applications_Click" ToolTip="Application manager" />
+                <Button x:Name="BrowserDockButton" Content="◉" FontSize="22" Width="52" Height="54" Padding="5" Margin="3,1" Click="Browser_Click" ToolTip="Open browser" />
+                <ScrollViewer x:Name="RunningScrollViewer" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto"
+                              MaxWidth="560" CanContentScroll="True" Focusable="False">
+                    <StackPanel x:Name="RunningPanel" Orientation="Horizontal" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,35 @@
+<UserControl x:Class="XOS.App.Windows.XosInternalWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="360" MinHeight="220">
+    <Border x:Name="Frame" Background="#F7FAFC" BorderBrush="#50738A" BorderThickness="1" CornerRadius="13" ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#172734" CornerRadius="12,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid>
+                        <Thumb x:Name="DragThumb" Cursor="SizeAll" Background="Transparent" DragDelta="DragThumb_DragDelta" DragStarted="DragThumb_DragStarted" />
+                        <TextBlock x:Name="TitleText" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="#E6F3FA" FontWeight="SemiBold" IsHitTestVisible="False" />
+                    </Grid>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <Button Content="_" Width="30" Height="28" Margin="2" Click="Minimize_Click" ToolTip="Minimize" />
+                        <Button x:Name="MaximizeButton" Content="□" Width="30" Height="28" Margin="2" Click="Maximize_Click" ToolTip="Maximize" />
+                        <Button Content="×" Width="30" Height="28" Margin="2" Click="Close_Click" ToolTip="Close" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <ContentControl x:Name="Body" Grid.Row="1" />
+            <Grid Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="20" Height="20">
+                <Thumb x:Name="ResizeThumb" Cursor="SizeNWSE" DragDelta="ResizeThumb_DragDelta" DragStarted="ResizeThumb_DragStarted" />
+                <TextBlock Text="◢" Foreground="#61869D" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

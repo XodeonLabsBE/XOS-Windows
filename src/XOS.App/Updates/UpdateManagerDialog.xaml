@@ -1,0 +1,23 @@
+<Window x:Class="XOS.App.Updates.UpdateManagerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="XOS update manager" Width="640" Height="380" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="#F7FAFC" Foreground="#15232D">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <TextBlock Text="Stage and install an XOS update package" FontSize="20" FontWeight="SemiBold" Foreground="#18303E" />
+        <TextBlock Grid.Row="1" Text="XOS validates file paths and SHA-256 hashes, makes rollback copies, then replaces system files after closing. User profiles and personal files are protected." TextWrapping="Wrap" Foreground="#526A78" Margin="0,8,0,10" />
+        <DockPanel Grid.Row="2" Margin="0,0,0,10">
+            <Button Content="Choose .zip..." DockPanel.Dock="Right" Click="Choose_Click" />
+            <TextBox x:Name="PackagePathBox" Padding="7" IsReadOnly="True" TextWrapping="NoWrap" />
+        </DockPanel>
+        <Border Grid.Row="3" Background="#EAF0F4" BorderBrush="#CFD9DF" BorderThickness="1" CornerRadius="8" Padding="12">
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="#354E5B" />
+        </Border>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Stage and verify" Click="Stage_Click" />
+            <Button x:Name="InstallButton" Content="Install and restart" IsEnabled="False" Click="Install_Click" />
+            <Button Content="Close" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

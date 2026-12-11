@@ -1,0 +1,62 @@
+<UserControl x:Class="XOS.App.Settings.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Background="#F7FAFC" VerticalScrollBarVisibility="Auto">
+        <Grid Margin="18" MaxWidth="720" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="175" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,14">
+                <TextBlock Text="Personalization" FontSize="22" FontWeight="SemiBold" Foreground="#18303E" VerticalAlignment="Center" />
+                <Button Content="Manage profiles" DockPanel.Dock="Right" Click="Profiles_Click" />
+            </DockPanel>
+            <TextBlock Grid.Row="1" Text="Profile name" VerticalAlignment="Center" Foreground="#435B69" />
+            <TextBox x:Name="ProfileNameBox" Grid.Row="1" Grid.Column="1" Margin="4" Padding="8" />
+            <TextBlock Grid.Row="2" Text="Theme" VerticalAlignment="Center" Foreground="#435B69" />
+            <ComboBox x:Name="ThemeBox" Grid.Row="2" Grid.Column="1" Margin="4" Padding="6">
+                <ComboBoxItem Content="Dark" Tag="Dark" /><ComboBoxItem Content="Light" Tag="Light" />
+            </ComboBox>
+            <TextBlock Grid.Row="3" Text="Accent color (hex)" VerticalAlignment="Center" Foreground="#435B69" />
+            <TextBox x:Name="AccentBox" Grid.Row="3" Grid.Column="1" Margin="4" Padding="8" />
+            <TextBlock Grid.Row="4" Text="Wallpaper" VerticalAlignment="Center" Foreground="#435B69" />
+            <DockPanel Grid.Row="4" Grid.Column="1" Margin="4">
+                <Button Content="Choose image" DockPanel.Dock="Right" Click="ChooseWallpaper_Click" />
+                <TextBlock x:Name="WallpaperText" VerticalAlignment="Center" Foreground="#617A89" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+            <TextBlock Grid.Row="5" Text="Taskbar position" VerticalAlignment="Center" Foreground="#435B69" />
+            <ComboBox x:Name="TaskbarPositionBox" Grid.Row="5" Grid.Column="1" Margin="4" Padding="6">
+                <ComboBoxItem Content="Bottom" Tag="Bottom" /><ComboBoxItem Content="Top" Tag="Top" />
+                <ComboBoxItem Content="Left" Tag="Left" /><ComboBoxItem Content="Right" Tag="Right" />
+            </ComboBox>
+            <TextBlock Grid.Row="6" Text="Taskbar alignment" VerticalAlignment="Center" Foreground="#435B69" />
+            <ComboBox x:Name="TaskbarAlignmentBox" Grid.Row="6" Grid.Column="1" Margin="4" Padding="6">
+                <ComboBoxItem Content="Center" Tag="Center" /><ComboBoxItem Content="Left" Tag="Left" />
+            </ComboBox>
+            <TextBlock Grid.Row="7" Text="Taskbar icon size" VerticalAlignment="Center" Foreground="#435B69" />
+            <Slider x:Name="TaskbarIconSizeSlider" Grid.Row="7" Grid.Column="1" Margin="8,4" Minimum="20" Maximum="64" TickFrequency="4" IsSnapToTickEnabled="True" />
+            <TextBlock Grid.Row="8" Text="Taskbar opacity" VerticalAlignment="Center" Foreground="#435B69" />
+            <Slider x:Name="TaskbarOpacitySlider" Grid.Row="8" Grid.Column="1" Margin="8,4" Minimum="0.3" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True" />
+            <TextBlock Grid.Row="9" Text="Desktop icon size" VerticalAlignment="Center" Foreground="#435B69" />
+            <Slider x:Name="DesktopIconSizeSlider" Grid.Row="9" Grid.Column="1" Margin="8,4" Minimum="32" Maximum="144" TickFrequency="8" IsSnapToTickEnabled="True" />
+            <CheckBox x:Name="AutoHideCheck" Grid.Row="10" Grid.ColumnSpan="2" Content="Automatically hide the XOS taskbar" Margin="0,7" Foreground="#263F4D" />
+            <CheckBox x:Name="AnimationsCheck" Grid.Row="11" Grid.ColumnSpan="2" Content="Enable XOS animations" Margin="0,7" Foreground="#263F4D" />
+            <CheckBox x:Name="HiddenFilesCheck" Grid.Row="12" Grid.ColumnSpan="2" Content="Show hidden files in XOS Explorer" Margin="0,7" Foreground="#263F4D" />
+            <CheckBox x:Name="ConfirmDeleteCheck" Grid.Row="13" Grid.ColumnSpan="2" Content="Ask before deleting files" Margin="0,7" Foreground="#263F4D" />
+            <StackPanel Grid.Row="14" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button Content="Backup manager" Click="BackupManager_Click" />
+                <Button Content="Update XOS" Click="UpdateManager_Click" />
+                <Button Content="Open backup folder" Click="OpenBackups_Click" />
+                <Button Content="Save settings" Click="Save_Click" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
