@@ -60,9 +60,10 @@ public sealed class JsonConfigStore
     }
 }
 
-public enum XosTheme { Dark, Light }
+public enum XosTheme { Dark, Light, Ocean, Forest, Rose }
 public enum TaskbarAlignment { Center, Left }
 public enum TaskbarPosition { Bottom, Top, Left, Right }
+public enum WallpaperStyle { Fill, Fit, Stretch, Center, Tile }
 
 public sealed record GeneralSettings
 {
@@ -70,6 +71,16 @@ public sealed record GeneralSettings
     public XosTheme Theme { get; init; } = XosTheme.Dark;
     public string AccentColor { get; init; } = "#35C6F4";
     public string WallpaperPath { get; init; } = string.Empty;
+    public WallpaperStyle WallpaperStyle { get; init; } = WallpaperStyle.Fill;
+    public string FontFamily { get; init; } = "Segoe UI";
+    public int FontSize { get; init; } = 13;
+    public bool ShowDesktopIcons { get; init; } = true;
+    public bool Use24HourClock { get; init; } = true;
+    public bool ShowDate { get; init; } = true;
+    public bool ShowHostStatus { get; init; } = true;
+    public bool StartInFullscreen { get; init; }
+    public bool DockMagnification { get; init; }
+    public bool ShowDockLabels { get; init; }
     public bool AnimationsEnabled { get; init; } = true;
     public bool ShowHiddenFiles { get; init; }
     public bool ConfirmDelete { get; init; } = true;

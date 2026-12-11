@@ -37,6 +37,7 @@ public sealed class StorageSession
     public async Task SaveDesktopSettingsAsync(DesktopSettings settings, CancellationToken cancellationToken = default)
     {
         if (settings.IconSize is < 32 or > 160) throw new ArgumentOutOfRangeException(nameof(settings), "Desktop icon size must be from 32 to 160 pixels.");
+        if (settings.SortBy is not ("Name" or "Type" or "RecentlyModified")) throw new ArgumentOutOfRangeException(nameof(settings), "Desktop icon sorting mode is not supported.");
         await Configuration.SaveAsync(DesktopSettingsPath, settings, cancellationToken);
         DesktopSettings = settings;
     }
@@ -74,6 +75,7 @@ public sealed class StorageSession
         var desktop = await configuration.LoadAsync(desktopPath, new DesktopSettings(), cancellationToken);
         ValidateSettings(general);
         if (desktop.IconSize is < 32 or > 160) throw new InvalidDataException("The saved desktop icon size is outside the supported range.");
+        if (desktop.SortBy is not ("Name" or "Type" or "RecentlyModified")) throw new InvalidDataException("The saved desktop icon sorting mode is not supported.");
         return new StorageSession(layout, database, profile, general, desktop);
     }
 
@@ -83,5 +85,8 @@ public sealed class StorageSession
         if (settings.TaskbarIconSize is < 20 or > 96) throw new InvalidDataException("The saved taskbar icon size is outside the supported range.");
         if (settings.TaskbarOpacity is < 0.3 or > 1) throw new InvalidDataException("The saved taskbar transparency is outside the supported range.");
         if (!System.Text.RegularExpressions.Regex.IsMatch(settings.AccentColor, "^#[0-9A-Fa-f]{6}$")) throw new InvalidDataException("The saved accent color is invalid.");
+        if (!Enum.IsDefined(settings.Theme) || !Enum.IsDefined(settings.WallpaperStyle)) throw new InvalidDataException("The saved appearance mode is invalid.");
+        if (settings.FontSize is < 10 or > 24) throw new InvalidDataException("The saved interface font size is outside the supported range.");
+        if (settings.FontFamily is not ("Segoe UI" or "Arial" or "Calibri" or "Consolas" or "Georgia")) throw new InvalidDataException("The saved interface font family is not supported.");
     }
 }

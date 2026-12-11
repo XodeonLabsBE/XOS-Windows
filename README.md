@@ -6,11 +6,11 @@
 
 XOS is a Windows desktop environment designed to run from a removable drive. Its profile database, settings, browser profile, documents, and backups live under the selected XOS root. XOS is an application running on Windows, not a bootable operating system or a security boundary.
 
-The desktop provides a macOS-inspired top bar and centered dock while retaining Windows-style Start, pinned apps, internal windows, and file workflows. Compatible Windows applications can be registered and launched, but XOS cannot guarantee that third-party software keeps its data on the USB drive.
+The desktop provides a macOS-inspired top bar, a customizable dock, and Windows-style Start, pinned apps, internal windows, and file workflows. Personalization includes five palettes, custom accent colors, wallpaper layouts, font family and size, icon visibility and arrangement, dock placement, opacity, labels and magnification, status and clock options, animation controls, and full-screen mode. Compatible Windows applications can be registered and launched, but XOS cannot guarantee that third-party software keeps its data on the USB drive.
 
 ## Current release state
 
-This repository is a development build. The current assembly version is `0.1.3`; it is not presented as the stable `1.0.0` release. The desktop has a macOS-inspired top bar and centered dock while retaining Windows-style Start, pinned apps, internal windows, and file workflows. The compatibility analyzer reports what XOS can establish and does not guarantee that third-party software is fully portable. Cross-PC acceptance, interactive UI review, production-helper update testing, and signed update packages remain open before calling this stable.
+This repository is a development build. The current assembly version is `0.1.4`; it is not presented as the stable `1.0.0` release. The compatibility analyzer reports what XOS can establish and does not guarantee that third-party software is fully portable. Cross-PC acceptance, interactive UI review, production-helper update testing, and signed update packages remain open before calling this stable.
 
 ## Build and launch
 
@@ -26,10 +26,10 @@ Run the app from a complete portable folder containing `XOS.exe`, `xos-root.json
 To make a self-contained x64 Windows package:
 
 ```powershell
-./scripts/Package-Portable.ps1 -Version 0.1.3
+./scripts/Package-Portable.ps1 -Version 0.1.4
 ```
 
-The ZIP is written to the parent folder as `XOS-Portable-0.1.3-win-x64.zip`. Extract it to a writable USB drive and start `Start.bat`. A self-contained package includes the .NET runtime; the WebView2 Runtime is supplied by the host Windows installation.
+The ZIP is written to the parent folder as `XOS-Portable-0.1.4-win-x64.zip`. Extract it to a writable USB drive and start `Start.bat`. A self-contained package includes the .NET runtime; the WebView2 Runtime is supplied by the host Windows installation.
 
 ## Data locations
 

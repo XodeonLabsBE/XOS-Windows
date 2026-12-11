@@ -12,9 +12,9 @@
     </shell:WindowChrome.WindowChrome>
     <Window.Resources>
         <Style TargetType="Button">
-            <Setter Property="Foreground" Value="#F3F8FC" />
-            <Setter Property="Background" Value="#263A49" />
-            <Setter Property="BorderBrush" Value="#3A566A" />
+            <Setter Property="Foreground" Value="{DynamicResource XOSTextPrimary}" />
+            <Setter Property="Background" Value="{DynamicResource XOSButtonBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource XOSButtonBorder}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="10,6" />
             <Setter Property="Margin" Value="3" />
@@ -29,7 +29,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Background" Value="#35546A" />
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource XOSButtonHover}" />
                                 <Setter TargetName="ButtonBorder" Property="RenderTransform">
                                     <Setter.Value><ScaleTransform ScaleX="1.06" ScaleY="1.06" /></Setter.Value>
                                 </Setter>
@@ -75,7 +75,7 @@
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button x:Name="BatteryButton" Content="Battery" Padding="7,4" Margin="1" Click="Battery_Click" ToolTip="Host battery status" />
                         <Button x:Name="NetworkButton" Content="Network" Padding="7,4" Margin="1" Click="Network_Click" ToolTip="Open Windows network settings" />
-                        <Button Content="Volume" Padding="7,4" Margin="1" Click="Volume_Click" ToolTip="Open Windows volume mixer" />
+                        <Button x:Name="VolumeButton" Content="Volume" Padding="7,4" Margin="1" Click="Volume_Click" ToolTip="Open Windows volume mixer" />
                         <TextBlock x:Name="DriveStatusText" Margin="7,0" VerticalAlignment="Center" Foreground="#C5D5E0" />
                         <StackPanel Margin="5,0" VerticalAlignment="Center">
                             <TextBlock x:Name="ClockText" HorizontalAlignment="Right" FontWeight="SemiBold" />
@@ -115,6 +115,7 @@
                     </ScrollViewer>
                     <DockPanel Grid.Row="4" Margin="0,12,0,0">
                         <Button Content="Settings" Click="Settings_Click" />
+                        <Button Content="Full screen · F11" Click="ToggleFullScreen_Click" />
                         <Button Content="Restart XOS" Click="Restart_Click" />
                         <Button Content="Exit XOS" DockPanel.Dock="Right" Click="Exit_Click" />
                     </DockPanel>
@@ -123,7 +124,7 @@
         </Grid>
         <Border x:Name="TaskbarBorder" Grid.Row="1" Background="#E51A2A36" BorderBrush="#55758A" BorderThickness="1"
                 CornerRadius="22" Padding="8,4" Margin="0,0,0,10" HorizontalAlignment="Center" VerticalAlignment="Center"
-                MouseEnter="TaskbarBorder_MouseEnter" MouseLeave="TaskbarBorder_MouseLeave">
+                MouseEnter="TaskbarBorder_MouseEnter" MouseLeave="TaskbarBorder_MouseLeave" MouseMove="TaskbarBorder_MouseMove">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="22" ShadowDepth="7" Opacity="0.35" Color="#000000" />
             </Border.Effect>

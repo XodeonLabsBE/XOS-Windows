@@ -22,7 +22,7 @@ dotnet test tests/XOS.Core.Tests/XOS.Core.Tests.csproj --configuration Release
 ## Create a portable release ZIP
 
 ```powershell
-./scripts/Package-Portable.ps1 -Version 0.1.3
+./scripts/Package-Portable.ps1 -Version 0.1.4
 ```
 
 The script runs the automated test suite and Release build, publishes the app and separate updater as self-contained x64 applications, lays out the portable folders, adds `Start.bat` and the root marker, writes the ZIP in the parent `outputs` directory, then extracts it and checks startup persistence twice. Extract the verified ZIP to a writable USB drive; do not merge over an existing drive without first retaining its data.
@@ -32,13 +32,13 @@ The script runs the automated test suite and Release build, publishes the app an
 Build a new XOS version first, then create its matching full package:
 
 ```powershell
-./scripts/Package-Portable.ps1 -Version 0.1.3
+./scripts/Package-Portable.ps1 -Version 0.1.4
 ```
 
 The script publishes into `release/Portable`. Generate an update archive whose manifest version matches the published `XOS.dll`:
 
 ```powershell
-./scripts/Build-UpdatePackage.ps1 -PortableRoot .\release\Portable -Version 0.1.3 -OutputPath ..\XOS-Update-0.1.3-win-x64.zip
+./scripts/Build-UpdatePackage.ps1 -PortableRoot .\release\Portable -Version 0.1.4 -OutputPath ..\XOS-Update-0.1.4-win-x64.zip
 ```
 
 The manifest is generated from file sizes and SHA-256 hashes. The script excludes user data, app folders, logs, backups, persistent data/configuration, and the updater executable. The package is unsigned; distribute it only through a trusted channel. Run the new release version higher than the installed version.

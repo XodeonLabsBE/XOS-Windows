@@ -47,6 +47,10 @@ public partial class MainWindow : Window
     private Button? _draggedIcon;
     private bool _verticalTaskbar;
     private bool _centerTaskbarLayout;
+    private bool _isFullScreen;
+    private Rect _windowedBounds;
+    private WindowState _windowedState;
+    private ResizeMode _windowedResizeMode;
     private string? _activeWindowKey;
 
     [StructLayout(LayoutKind.Sequential)]
@@ -86,7 +90,7 @@ public partial class MainWindow : Window
         SizeChanged += (_, _) =>
         {
             ClampOpenWindows();
-            if (IsLoaded) ApplyTaskbarPosition(_storage.GeneralSettings.TaskbarAutoHide && !TaskbarBorder.IsMouseOver);
+            if (IsLoaded && !_isFullScreen) ApplyTaskbarPosition(_storage.GeneralSettings.TaskbarAutoHide && !TaskbarBorder.IsMouseOver);
         };
         StateChanged += (_, _) =>
         {
@@ -111,6 +115,12 @@ public partial class MainWindow : Window
     private void RefreshDesktopIcons()
     {
         IconsCanvas.Children.Clear();
+        if (!_storage.GeneralSettings.ShowDesktopIcons)
+        {
+            IconsCanvas.Visibility = Visibility.Collapsed;
+            return;
+        }
+        IconsCanvas.Visibility = Visibility.Visible;
         var shortcuts = _storage.DesktopSettings.Shortcuts.Count > 0
             ? _storage.DesktopSettings.Shortcuts.ToList()
             : DefaultShortcuts();
@@ -133,6 +143,15 @@ public partial class MainWindow : Window
             }
         }
         catch (Exception ex) { MessageBox.Show(ex.Message, "XOS desktop", MessageBoxButton.OK, MessageBoxImage.Warning); }
+
+        shortcuts = _storage.DesktopSettings.SortBy switch
+        {
+            "Type" => shortcuts.OrderBy(item => Path.GetExtension(item.DisplayName), StringComparer.OrdinalIgnoreCase).ThenBy(item => item.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList(),
+            "RecentlyModified" => shortcuts.OrderByDescending(GetShortcutWriteTime).ThenBy(item => item.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList(),
+            _ => shortcuts.OrderBy(item => item.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList()
+        };
+        if (_storage.DesktopSettings.AutoArrangeIcons)
+            shortcuts = shortcuts.Select((item, index) => item with { X = 22 + Math.Floor(index / 6d) * 120, Y = 20 + index % 6 * 110 }).ToList();
 
         var iconSize = _storage.DesktopSettings.IconSize;
         foreach (var shortcut in shortcuts)
@@ -191,6 +210,14 @@ public partial class MainWindow : Window
             return "📁";
         }
         return item.Kind switch { "browser" => "🌐", "applications" or "app" => "▦", "settings" => "⚙", _ => "▧" };
+    }
+
+    private DateTime GetShortcutWriteTime(DesktopShortcutSetting item)
+    {
+        if (item.Kind != "file") return DateTime.MinValue;
+        var path = Path.GetFullPath(Path.Combine(_storage.Layout.GetProfilePath(_storage.Profile.Id), item.Target.Replace('/', Path.DirectorySeparatorChar)));
+        try { return File.Exists(path) ? File.GetLastWriteTimeUtc(path) : Directory.Exists(path) ? Directory.GetLastWriteTimeUtc(path) : DateTime.MinValue; }
+        catch { return DateTime.MinValue; }
     }
 
     private ContextMenu CreateIconContextMenu(DesktopShortcutSetting shortcut)
@@ -513,6 +540,20 @@ public partial class MainWindow : Window
 
     private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (e.Key == Key.F11 || (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.Alt))
+        {
+            SetFullScreen(!_isFullScreen);
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Key == Key.Escape && _isFullScreen)
+        {
+            SetFullScreen(false);
+            e.Handled = true;
+            return;
+        }
+
         if (e.Key == Key.Escape && StartPanel.Visibility == Visibility.Visible)
         {
             StartPanel.Visibility = Visibility.Collapsed;
@@ -560,6 +601,11 @@ public partial class MainWindow : Window
 
     private void CloseStart_Click(object sender, RoutedEventArgs e) => StartPanel.Visibility = Visibility.Collapsed;
     private void Settings_Click(object sender, RoutedEventArgs e) { StartPanel.Visibility = Visibility.Collapsed; OpenSettings(); }
+    private void ToggleFullScreen_Click(object sender, RoutedEventArgs e)
+    {
+        StartPanel.Visibility = Visibility.Collapsed;
+        SetFullScreen(!_isFullScreen);
+    }
     private void Explorer_Click(object sender, RoutedEventArgs e) => OpenExplorer(_storage.Layout.GetProfileLocation(_storage.Profile.Id, "documents"));
     private void Applications_Click(object sender, RoutedEventArgs e) => OpenApplications();
     private void Browser_Click(object sender, RoutedEventArgs e) => OpenBrowser();
@@ -671,8 +717,40 @@ public partial class MainWindow : Window
     {
         ProfileNameText.Text = _storage.GeneralSettings.ProfileName;
         var settings = _storage.GeneralSettings;
+        var (desktopColor, surfaceColor, borderColor, buttonColor, hoverColor, textColor, headerColor) = settings.Theme switch
+        {
+            XosTheme.Light => (Color.FromRgb(226, 237, 245), Color.FromRgb(243, 248, 251), Color.FromRgb(135, 160, 177), Color.FromRgb(220, 232, 241), Color.FromRgb(199, 218, 231), Color.FromRgb(24, 48, 62), Color.FromRgb(224, 235, 242)),
+            XosTheme.Ocean => (Color.FromRgb(8, 34, 48), Color.FromRgb(13, 53, 68), Color.FromRgb(43, 112, 132), Color.FromRgb(20, 67, 83), Color.FromRgb(31, 92, 111), Color.FromRgb(235, 247, 250), Color.FromRgb(9, 48, 62)),
+            XosTheme.Forest => (Color.FromRgb(17, 39, 31), Color.FromRgb(30, 59, 45), Color.FromRgb(74, 128, 91), Color.FromRgb(40, 76, 55), Color.FromRgb(53, 99, 70), Color.FromRgb(239, 248, 240), Color.FromRgb(24, 54, 38)),
+            XosTheme.Rose => (Color.FromRgb(48, 27, 40), Color.FromRgb(73, 42, 59), Color.FromRgb(145, 83, 111), Color.FromRgb(87, 47, 68), Color.FromRgb(112, 61, 86), Color.FromRgb(255, 241, 248), Color.FromRgb(59, 32, 48)),
+            _ => (Color.FromRgb(15, 27, 37), Color.FromRgb(26, 42, 54), Color.FromRgb(66, 96, 119), Color.FromRgb(38, 58, 73), Color.FromRgb(53, 84, 106), Color.FromRgb(243, 248, 252), Color.FromRgb(23, 39, 52))
+        };
         var isLight = settings.Theme == XosTheme.Light;
-        DesktopBackground.Background = new SolidColorBrush(isLight ? Color.FromRgb(139, 173, 193) : Color.FromRgb(15, 27, 37));
+        var textBrush = new SolidColorBrush(textColor);
+        var surfaceBrush = new SolidColorBrush(surfaceColor);
+        var borderBrush = new SolidColorBrush(borderColor);
+        DesktopBackground.Background = new SolidColorBrush(desktopColor);
+        FontFamily = new FontFamily(settings.FontFamily);
+        FontSize = settings.FontSize;
+        Foreground = textBrush;
+        Background = new SolidColorBrush(desktopColor);
+        Application.Current.Resources["XOSTextPrimary"] = textBrush;
+        Application.Current.Resources["XOSButtonBackground"] = new SolidColorBrush(buttonColor);
+        Application.Current.Resources["XOSButtonBorder"] = borderBrush;
+        Application.Current.Resources["XOSButtonHover"] = new SolidColorBrush(hoverColor);
+        Application.Current.Resources["XOSWindowSurface"] = new SolidColorBrush(isLight ? surfaceColor : Color.FromRgb(24, 39, 50));
+        Application.Current.Resources["XOSWindowHeader"] = new SolidColorBrush(headerColor);
+        TopMenuBar.BorderBrush = borderBrush;
+        TaskbarBorder.BorderBrush = borderBrush;
+        StartPanel.Background = new SolidColorBrush(Color.FromArgb(245, surfaceColor.R, surfaceColor.G, surfaceColor.B));
+        StartPanel.BorderBrush = borderBrush;
+        StartSearchBox.Background = new SolidColorBrush(isLight ? Color.FromRgb(232, 241, 247) : Color.FromRgb(34, 55, 70));
+        StartSearchBox.Foreground = textBrush;
+        ActiveWindowText.Foreground = textBrush;
+        ClockText.Foreground = textBrush;
+        DateText.Foreground = textBrush;
+        DriveStatusText.Foreground = textBrush;
+        ProfileNameText.Foreground = textBrush;
         if (!string.IsNullOrWhiteSpace(settings.WallpaperPath))
         {
             try
@@ -684,20 +762,54 @@ public partial class MainWindow : Window
                     var bitmap = new BitmapImage();
                     bitmap.BeginInit(); bitmap.UriSource = new Uri(wallpaper, UriKind.Absolute);
                     bitmap.CacheOption = BitmapCacheOption.OnLoad; bitmap.EndInit();
-                    DesktopBackground.Background = new ImageBrush(bitmap) { Stretch = Stretch.UniformToFill };
+                    var imageBrush = new ImageBrush(bitmap) { Stretch = settings.WallpaperStyle switch
+                    {
+                        WallpaperStyle.Fit => Stretch.Uniform,
+                        WallpaperStyle.Stretch => Stretch.Fill,
+                        WallpaperStyle.Center => Stretch.None,
+                        WallpaperStyle.Tile => Stretch.Fill,
+                        _ => Stretch.UniformToFill
+                    } };
+                    if (settings.WallpaperStyle == WallpaperStyle.Center)
+                    {
+                        imageBrush.AlignmentX = AlignmentX.Center;
+                        imageBrush.AlignmentY = AlignmentY.Center;
+                    }
+                    else if (settings.WallpaperStyle == WallpaperStyle.Tile)
+                    {
+                        imageBrush.TileMode = TileMode.Tile;
+                        imageBrush.Viewport = new Rect(0, 0, 256, 256);
+                        imageBrush.ViewportUnits = BrushMappingMode.Absolute;
+                    }
+                    DesktopBackground.Background = imageBrush;
                 }
             }
             catch (Exception ex) { MessageBox.Show(this, "XOS could not load the saved wallpaper: " + ex.Message, "XOS personalization", MessageBoxButton.OK, MessageBoxImage.Warning); }
         }
         var color = (Color)ColorConverter.ConvertFromString(settings.AccentColor);
-        Application.Current.Resources["XOSAccent"] = new SolidColorBrush(color);
-        TaskbarBorder.Background = new SolidColorBrush(Color.FromArgb((byte)(settings.TaskbarOpacity * 255), 20, 34, 46));
-        TopMenuBar.Background = new SolidColorBrush(Color.FromArgb((byte)Math.Clamp(settings.TaskbarOpacity * 255, 0, 255), 20, 34, 46));
-        foreach (var button in new[] { StartDockButton, FilesDockButton, AppsDockButton, BrowserDockButton })
+        var accentBrush = new SolidColorBrush(color);
+        Application.Current.Resources["XOSAccent"] = accentBrush;
+        Application.Current.Resources["XOSAccentBrush"] = accentBrush;
+        var alpha = (byte)Math.Clamp(settings.TaskbarOpacity * 255, 0, 255);
+        TaskbarBorder.Background = new SolidColorBrush(Color.FromArgb(alpha, surfaceColor.R, surfaceColor.G, surfaceColor.B));
+        TopMenuBar.Background = new SolidColorBrush(Color.FromArgb(alpha, surfaceColor.R, surfaceColor.G, surfaceColor.B));
+        TaskbarBorder.Opacity = 1;
+        BatteryButton.Visibility = settings.ShowHostStatus ? Visibility.Visible : Visibility.Collapsed;
+        NetworkButton.Visibility = settings.ShowHostStatus ? Visibility.Visible : Visibility.Collapsed;
+        VolumeButton.Visibility = settings.ShowHostStatus ? Visibility.Visible : Visibility.Collapsed;
+        DriveStatusText.Visibility = settings.ShowHostStatus ? Visibility.Visible : Visibility.Collapsed;
+        DateText.Visibility = settings.ShowDate ? Visibility.Visible : Visibility.Collapsed;
+        var dockButtons = new (Button Button, string Glyph, string Label)[]
         {
+            (StartDockButton, "✦", "Start"), (FilesDockButton, "▣", "Files"),
+            (AppsDockButton, "▦", "Apps"), (BrowserDockButton, "◉", "Browser")
+        };
+        foreach (var (button, glyph, label) in dockButtons)
+        {
+            button.Content = settings.ShowDockLabels ? CreateDockLabel(glyph, label) : glyph;
             button.FontSize = Math.Clamp(settings.TaskbarIconSize * 0.62, 18, 30);
-            button.Width = Math.Clamp(settings.TaskbarIconSize + 16, 48, 70);
-            button.Height = Math.Clamp(settings.TaskbarIconSize + 18, 52, 74);
+            button.Width = Math.Clamp(settings.TaskbarIconSize + 16, 56, 80);
+            button.Height = settings.ShowDockLabels ? Math.Clamp(settings.TaskbarIconSize + 36, 72, 96) : Math.Clamp(settings.TaskbarIconSize + 18, 52, 74);
             button.Padding = new Thickness(4);
         }
         foreach (var button in _taskbarItems.OfType<Button>().Concat(RunningPanel.Children.OfType<Button>()).Distinct())
@@ -710,6 +822,16 @@ public partial class MainWindow : Window
             ? "Online" : "Offline";
         NetworkButton.ToolTip = "Opens Windows network settings. XOS reads status only.";
         ApplyTaskbarPosition(settings.TaskbarAutoHide);
+        if (_isFullScreen) ApplyFullScreenLayout();
+        else if (settings.StartInFullscreen) SetFullScreen(true);
+    }
+
+    private static StackPanel CreateDockLabel(string glyph, string label)
+    {
+        var panel = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        panel.Children.Add(new TextBlock { Text = glyph, FontSize = 23, HorizontalAlignment = HorizontalAlignment.Center });
+        panel.Children.Add(new TextBlock { Text = label, FontSize = 9, HorizontalAlignment = HorizontalAlignment.Center });
+        return panel;
     }
 
     private Brush GetAccentBrush() => Application.Current.Resources["XOSAccent"] as Brush ?? new SolidColorBrush(Color.FromRgb(53, 198, 244));
@@ -717,6 +839,7 @@ public partial class MainWindow : Window
     private void ApplyTaskbarPosition(bool collapsed)
     {
         var position = _storage.GeneralSettings.TaskbarPosition;
+        var labeledDock = _storage.GeneralSettings.ShowDockLabels;
         var vertical = position is TaskbarPosition.Left or TaskbarPosition.Right;
         var center = !vertical && _storage.GeneralSettings.TaskbarAlignment == TaskbarAlignment.Center;
         if (vertical != _verticalTaskbar || center != _centerTaskbarLayout)
@@ -773,33 +896,33 @@ public partial class MainWindow : Window
             rows[0].Height = new GridLength(1, GridUnitType.Star); rows[1].Height = new GridLength(0);
             if (position == TaskbarPosition.Left)
             {
-                columns[0].Width = new GridLength(collapsed ? 8 : 78, GridUnitType.Pixel); columns[1].Width = new GridLength(1, GridUnitType.Star);
+                columns[0].Width = new GridLength(collapsed ? 8 : (labeledDock ? 96 : 78), GridUnitType.Pixel); columns[1].Width = new GridLength(1, GridUnitType.Star);
                 Grid.SetColumn(TaskbarBorder, 0); Grid.SetColumn(DesktopArea, 1);
             }
             else
             {
-                columns[0].Width = new GridLength(1, GridUnitType.Star); columns[1].Width = new GridLength(collapsed ? 8 : 78, GridUnitType.Pixel);
+                columns[0].Width = new GridLength(1, GridUnitType.Star); columns[1].Width = new GridLength(collapsed ? 8 : (labeledDock ? 96 : 78), GridUnitType.Pixel);
                 Grid.SetColumn(DesktopArea, 0); Grid.SetColumn(TaskbarBorder, 1);
             }
             Grid.SetRow(DesktopArea, 0); Grid.SetRow(TaskbarBorder, 0);
-            TaskbarBorder.Width = collapsed ? 8 : 78; TaskbarBorder.Height = double.NaN; TaskbarBorder.Padding = new Thickness(4); TaskbarBorder.Margin = new Thickness(0);
+            TaskbarBorder.Width = collapsed ? 8 : (labeledDock ? 96 : 78); TaskbarBorder.Height = double.NaN; TaskbarBorder.Padding = new Thickness(4); TaskbarBorder.Margin = new Thickness(0);
         }
         else
         {
             columns[0].Width = new GridLength(1, GridUnitType.Star); columns[1].Width = new GridLength(0);
             if (position == TaskbarPosition.Top)
             {
-                rows[0].Height = new GridLength(collapsed ? 8 : 50, GridUnitType.Pixel); rows[1].Height = new GridLength(1, GridUnitType.Star);
+                rows[0].Height = new GridLength(collapsed ? 8 : (labeledDock ? 72 : 50), GridUnitType.Pixel); rows[1].Height = new GridLength(1, GridUnitType.Star);
                 Grid.SetRow(TaskbarBorder, 0); Grid.SetRow(DesktopArea, 1);
             }
             else
             {
-                rows[0].Height = new GridLength(1, GridUnitType.Star); rows[1].Height = new GridLength(collapsed ? 8 : 50, GridUnitType.Pixel);
+                rows[0].Height = new GridLength(1, GridUnitType.Star); rows[1].Height = new GridLength(collapsed ? 8 : (position == TaskbarPosition.Bottom ? (labeledDock ? 104 : 86) : (labeledDock ? 72 : 50)), GridUnitType.Pixel);
                 Grid.SetRow(DesktopArea, 0); Grid.SetRow(TaskbarBorder, 1);
             }
             Grid.SetColumn(TaskbarBorder, 0); Grid.SetColumn(DesktopArea, 0);
             var floatingDock = position == TaskbarPosition.Bottom;
-            TaskbarBorder.Height = collapsed ? 8 : (floatingDock ? 68 : 50);
+            TaskbarBorder.Height = collapsed ? 8 : (floatingDock ? (labeledDock ? 92 : 68) : (labeledDock ? 72 : 50));
             TaskbarBorder.Width = double.NaN;
             TaskbarBorder.MaxWidth = floatingDock ? Math.Max(380, Math.Min(1120, ActualWidth - 32)) : double.PositiveInfinity;
             TaskbarBorder.Padding = floatingDock ? new Thickness(9, 4, 9, 4) : new Thickness(8, 4, 8, 4);
@@ -820,12 +943,94 @@ public partial class MainWindow : Window
 
     private void TaskbarBorder_MouseLeave(object sender, MouseEventArgs e)
     {
+        ResetDockMagnification();
         if (_storage.GeneralSettings.TaskbarAutoHide) ApplyTaskbarPosition(collapsed: true);
+    }
+
+    private void TaskbarBorder_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (!_storage.GeneralSettings.DockMagnification) { ResetDockMagnification(); return; }
+        var pointer = e.GetPosition(TaskbarBorder);
+        var buttons = _taskbarItems.OfType<Button>().Concat(RunningPanel.Children.OfType<Button>()).Distinct();
+        foreach (var button in buttons)
+        {
+            var center = button.TranslatePoint(new Point(button.ActualWidth / 2, button.ActualHeight / 2), TaskbarBorder);
+            var distance = (center - pointer).Length;
+            var strength = Math.Clamp(1 - distance / 130d, 0, 1);
+            var scale = 1 + strength * 0.32;
+            button.RenderTransformOrigin = new Point(0.5, 0.5);
+            button.RenderTransform = new ScaleTransform(scale, scale);
+        }
+    }
+
+    private void ResetDockMagnification()
+    {
+        foreach (var button in _taskbarItems.OfType<Button>().Concat(RunningPanel.Children.OfType<Button>()).Distinct())
+            button.RenderTransform = Transform.Identity;
+    }
+
+    private void SetFullScreen(bool enabled)
+    {
+        if (_isFullScreen == enabled) return;
+        if (enabled)
+        {
+            _windowedState = WindowState;
+            _windowedResizeMode = ResizeMode;
+            _windowedBounds = WindowState == WindowState.Normal ? new Rect(Left, Top, Width, Height) : RestoreBounds;
+            WindowState = WindowState.Normal;
+            ResizeMode = ResizeMode.NoResize;
+            Topmost = true;
+            Left = 0;
+            Top = 0;
+            Width = SystemParameters.PrimaryScreenWidth;
+            Height = SystemParameters.PrimaryScreenHeight;
+            _isFullScreen = true;
+            ApplyFullScreenLayout();
+            return;
+        }
+
+        _isFullScreen = false;
+        Topmost = false;
+        ResizeMode = _windowedResizeMode;
+        TopMenuBar.Visibility = Visibility.Visible;
+        TaskbarBorder.Visibility = Visibility.Visible;
+        DesktopArea.RowDefinitions[0].Height = new GridLength(54);
+        Grid.SetRowSpan(DesktopArea, 1);
+        Grid.SetColumnSpan(DesktopArea, 1);
+        ApplyTaskbarPosition(_storage.GeneralSettings.TaskbarAutoHide && !TaskbarBorder.IsMouseOver);
+        if (_windowedState == WindowState.Normal)
+        {
+            Left = _windowedBounds.Left;
+            Top = _windowedBounds.Top;
+            Width = Math.Max(MinWidth, _windowedBounds.Width);
+            Height = Math.Max(MinHeight, _windowedBounds.Height);
+        }
+        WindowState = _windowedState;
+    }
+
+    private void ApplyFullScreenLayout()
+    {
+        TopMenuBar.Visibility = Visibility.Collapsed;
+        TaskbarBorder.Visibility = Visibility.Collapsed;
+        DesktopArea.RowDefinitions[0].Height = new GridLength(0);
+        ShellRoot.RowDefinitions[0].Height = new GridLength(1, GridUnitType.Star);
+        ShellRoot.RowDefinitions[1].Height = new GridLength(0);
+        if (ShellRoot.ColumnDefinitions.Count == 0)
+        {
+            ShellRoot.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            ShellRoot.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0) });
+        }
+        ShellRoot.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+        ShellRoot.ColumnDefinitions[1].Width = new GridLength(0);
+        Grid.SetRow(DesktopArea, 0);
+        Grid.SetColumn(DesktopArea, 0);
+        Grid.SetRowSpan(DesktopArea, 2);
+        Grid.SetColumnSpan(DesktopArea, 2);
     }
 
     private void UpdateSystemStatus()
     {
-        ClockText.Text = DateTime.Now.ToString("HH:mm");
+        ClockText.Text = DateTime.Now.ToString(_storage.GeneralSettings.Use24HourClock ? "HH:mm" : "h:mm tt");
         DateText.Text = DateTime.Now.ToString("ddd, d MMM");
         try
         {
