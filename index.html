@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XOS — The Portable OS | Portable Windows Workspace</title>
+  <meta name="description" content="XOS — The Portable OS is a portable Windows workspace designed around a 32 GB USB drive. Carry your desktop, personal files, settings and supported Windows applications between computers.">
+  <meta name="theme-color" content="#070b12">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="XOS — The Portable OS | Your workspace. Wherever you go.">
+  <meta property="og:description" content="A portable Windows workspace designed to bring your desktop, files, settings and supported applications with you on a USB drive.">
+  <meta property="og:url" content="https://github.com/XodeonLabsBE/XOS">
+  <meta property="og:site_name" content="XOS — The Portable OS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XOS — The Portable OS">
+  <meta name="twitter:description" content="A portable Windows workspace designed to bring your desktop, files, settings and supported applications with you on a USB drive.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/xos-logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("xos-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Navigation Bar ===================== -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="XOS — The Portable OS home">
+        <img src="assets/xos-logo.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-name">XOS</span>
+          <span class="brand-tag">The Portable OS</span>
+        </span>
+      </a>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle dark/light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#documentation">Documentation</a></li>
+          <li><a href="https://github.com/XodeonLabsBE/XOS" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="nav-cta-item">
+            <a class="nav-download-btn" href="https://github.com/XodeonLabsBE/XOS/releases" target="_blank" rel="noopener noreferrer">
+              Download
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== Hero Section ===================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-indicators">
+            <span class="indicator">
+              <span class="indicator-dot" aria-hidden="true"></span>
+              Windows Platform
+            </span>
+            <span class="indicator">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="7" width="12" height="14" rx="2"/>
+                <path d="M9 7V3h6v4"/>
+                <path d="M12 11v6"/>
+              </svg>
+              32 GB USB Portability Concept
+            </span>
+          </div>
+
+          <h1 id="hero-title">Your workspace. <span class="accent">Wherever you go.</span></h1>
+          <p class="lead">Meet XOS — a portable Windows workspace designed to bring your desktop, files, settings and supported applications with you. Simply plug in your USB drive, launch XOS and get started.</p>
+
+          <div class="hero-actions">
+            <a class="win-btn-link" href="https://github.com/XodeonLabsBE/XOS/releases" target="_blank" rel="noopener noreferrer" aria-label="Download for Windows on GitHub Releases">
+              <img src="assets/windows-button.png" alt="Download for Windows" width="240" height="56">
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/XodeonLabsBE/XOS" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              GitHub Repository
+            </a>
+          </div>
+
+          <p class="hero-note">Host-based workspace running on top of Windows. Not a standalone or bootable OS.</p>
+        </div>
+
+        <!-- Illustrative XOS Desktop Concept Preview -->
+        <figure class="desktop-figure">
+          <div class="xos-desktop" role="img" aria-label="Illustrative concept preview of the planned XOS portable desktop workspace showing desktop shortcuts, Start menu, Portable File Explorer, and XOS Settings windows">
+            <div class="xos-wallpaper" aria-hidden="true">
+              <!-- Desktop Shortcuts -->
+              <div class="xos-shortcuts">
+                <div class="xos-shortcut">
+                  <span class="sc-icon sc-blue"></span>
+                  <span>Files</span>
+                </div>
+                <div class="xos-shortcut">
+                  <span class="sc-icon sc-green"></span>
+                  <span>Apps</span>
+                </div>
+                <div class="xos-shortcut">
+                  <span class="sc-icon sc-purple"></span>
+                  <span>Browser</span>
+                </div>
+                <div class="xos-shortcut">
+                  <span class="sc-icon sc-slate"></span>
+                  <span>Settings</span>
+                </div>
+              </div>
+
+              <!-- Window 1: Portable File Explorer -->
+              <div class="xos-win win-explorer">
+                <div class="xos-win-bar">
+                  <span class="win-title">Portable File Explorer</span>
+                  <span class="win-dots"><i></i><i></i><i></i></span>
+                </div>
+                <div class="xos-win-body explorer-layout">
+                  <div class="explorer-side">
+                    <span class="side-item active">USB Workspace</span>
+                    <span class="side-item">Documents</span>
+                    <span class="side-item">Applications</span>
+                    <span class="side-item">Backups</span>
+                  </div>
+                  <div class="explorer-main">
+                    <div class="explorer-path">XOS_USB:\Workspace\Personal</div>
+                    <div class="explorer-rows">
+                      <div class="explorer-row"><span class="file-dot blue"></span><span>Projects</span><span class="muted">Folder</span></div>
+                      <div class="explorer-row"><span class="file-dot green"></span><span>PortableApps</span><span class="muted">Folder</span></div>
+                      <div class="explorer-row"><span class="file-dot slate"></span><span>workspace.json</span><span class="muted">Config</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Window 2: Settings Window -->
+              <div class="xos-win win-settings">
+                <div class="xos-win-bar">
+                  <span class="win-title">XOS Settings</span>
+                  <span class="win-dots"><i></i><i></i></span>
+                </div>
+                <div class="xos-win-body settings-body">
+                  <div class="setting-row">
+                    <span>USB Auto-Detect</span>
+                    <span class="pill-ok">Active</span>
+                  </div>
+                  <div class="setting-row">
+                    <span>Core Target</span>
+                    <span class="mono-val">&le; 5 GB</span>
+                  </div>
+                  <div class="setting-row">
+                    <span>Storage Target</span>
+                    <span class="mono-val">32 GB USB</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Start Menu Popover -->
+              <div class="xos-start-menu">
+                <div class="start-head">
+                  <span class="start-badge">XOS</span>
+                  <span>Portable Workspace</span>
+                </div>
+                <div class="start-grid">
+                  <span>Explorer</span>
+                  <span>App Manager</span>
+                  <span>WebView2</span>
+                  <span>Themes</span>
+                  <span>Backup</span>
+                  <span>Settings</span>
+                </div>
+              </div>
+
+              <!-- Taskbar / Dock -->
+              <div class="xos-taskbar">
+                <div class="tb-start">
+                  <span class="tb-logo"></span>
+                  <span>Start</span>
+                </div>
+                <div class="tb-apps">
+                  <span class="tb-app active">Explorer</span>
+                  <span class="tb-app active">Settings</span>
+                  <span class="tb-app">Apps</span>
+                </div>
+                <div class="tb-tray">
+                  <span class="tb-usb">USB Connected</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="desktop-caption">Illustrative concept preview of the planned XOS desktop environment. Individual interface components are in active planning and development.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== What is XOS? ===================== -->
+    <section id="concept" class="section-alt" aria-labelledby="concept-title">
+      <div class="container">
+        <div class="concept-grid reveal">
+          <div class="section-head" style="margin-bottom: 0;">
+            <span class="eyebrow">What is XOS?</span>
+            <h2 id="concept-title">A workspace that travels with you.</h2>
+            <p>XOS is designed to give users a consistent workspace across different Windows computers. Instead of setting up your desktop and applications again on every machine, you carry your XOS environment together on a single USB drive.</p>
+            <p class="sub-para">XOS runs as a host-based application on top of an existing Windows installation. <strong>XOS is not a standalone operating system</strong> — it does not boot directly from the USB drive and does not replace Windows.</p>
+          </div>
+
+          <div class="concept-card">
+            <h3>What XOS aims to keep together</h3>
+            <p class="card-lead">Designed to store your environment inside a portable USB workspace structure:</p>
+            <ul class="bullet-grid">
+              <li>Desktop layout</li>
+              <li>Personal files</li>
+              <li>Workspace settings</li>
+              <li>Themes and appearance</li>
+              <li>Application shortcuts</li>
+              <li>Supported application data</li>
+              <li>Browser data where technically possible</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Features Section ===================== -->
+    <section id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Planned Features &amp; Project Goals</span>
+          <h2 id="features-title">Designed for portable continuity on Windows.</h2>
+          <p>The following capabilities represent the core design goals and planned features of the XOS project.</p>
+        </div>
+
+        <div class="feature-grid reveal">
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Portable Desktop</h3>
+            <p>A desktop-like environment designed to be carried on a USB drive and used across different Windows computers.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Personal Workspace</h3>
+            <p>Keep personal settings, desktop configuration and supported application data organized in one portable environment.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Modern Interface</h3>
+            <p>A clean, responsive desktop interface inspired by modern Windows 11 and macOS workspace patterns.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Application Manager</h3>
+            <p>A central place to add, organize, configure and launch supported Windows applications from your drive.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Windows EXE Support</h3>
+            <p>Launch compatible Windows <code>.exe</code> applications directly through the XOS workspace.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Automatic USB Detection</h3>
+            <p>XOS is designed to automatically detect its own USB location, even when Windows assigns a different drive letter.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Portable File Explorer</h3>
+            <p>Access and organize personal files and workspace folders directly through the XOS environment.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Themes and Personalization</h3>
+            <p>Customize the desktop appearance, color themes and interface preferences to match your workflow.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Integrated Browser</h3>
+            <p>A browser experience based on WebView2, with user data stored on the USB drive where technically possible.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Backup and Recovery</h3>
+            <p>A planned system for backing up XOS settings and restoring previous workspace configurations.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Simple Launcher</h3>
+            <p>Launch XOS directly from your USB drive using a straightforward <code>Start.bat</code> startup script.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <span class="goal-tag">Goal</span>
+            </div>
+            <h3>Portable Data</h3>
+            <p>Keep XOS configuration and supported application data on your USB drive rather than relying on a single PC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== How It Works ===================== -->
+    <section id="how-it-works" class="section-alt" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2 id="how-title">Four steps from USB drive to workspace.</h2>
+          <p>XOS is designed to detect its USB location automatically, so you do not need to manually configure a fixed drive letter.</p>
+        </div>
+
+        <ol class="steps-grid reveal">
+          <li class="step-card">
+            <div class="step-num">STEP 01</div>
+            <h3>Download</h3>
+            <p>Visit the official <a class="inline-link" href="https://github.com/XodeonLabsBE/XOS/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> page and download the latest available XOS release.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-num">STEP 02</div>
+            <h3>Extract</h3>
+            <p>Extract the downloaded files onto a reliable USB drive (32 GB USB 3.0 or newer recommended).</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-num">STEP 03</div>
+            <h3>Connect</h3>
+            <p>Plug the USB drive into a Windows computer where you want to work.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-num">STEP 04</div>
+            <h3>Launch</h3>
+            <p>Run <code>Start.bat</code> from the USB drive to launch XOS on top of Windows.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== USB Storage Concept ===================== -->
+    <section id="storage" aria-labelledby="storage-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">USB Storage Concept</span>
+          <h2 id="storage-title">Your environment. One USB drive.</h2>
+          <p>XOS is designed around a <strong>32 GB USB drive</strong>, keeping the core runtime lightweight so most of the drive remains free for your applications and personal files.</p>
+        </div>
+
+        <div class="storage-layout reveal">
+          <!-- Visual Storage Bar -->
+          <div class="storage-visual-card">
+            <div class="storage-header">
+              <span>Target 32 GB USB Allocation</span>
+              <span class="mono-badge">32 GB Total Target</span>
+            </div>
+
+            <div class="storage-bar" role="img" aria-label="Storage allocation bar: up to 5 GB XOS core, approximately 22 GB applications and personal data, approximately 5 GB free space and reserve">
+              <div class="seg seg-core" style="width: 15.625%;" title="XOS core: up to approximately 5 GB"></div>
+              <div class="seg seg-data" style="width: 68.75%;" title="Applications and personal data: approximately 22 GB"></div>
+              <div class="seg seg-free" style="width: 15.625%;" title="Free space and reserve: approximately 5 GB"></div>
+            </div>
+
+            <div class="storage-legend">
+              <div class="legend-item">
+                <span class="swatch seg-core"></span>
+                <div>
+                  <strong>XOS core</strong>
+                  <span>Up to ~5 GB</span>
+                </div>
+              </div>
+              <div class="legend-item">
+                <span class="swatch seg-data"></span>
+                <div>
+                  <strong>Applications &amp; personal data</strong>
+                  <span>~22 GB</span>
+                </div>
+              </div>
+              <div class="legend-item">
+                <span class="swatch seg-free"></span>
+                <div>
+                  <strong>Free space &amp; reserve</strong>
+                  <span>~5 GB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="storage-notes">
+              <p><strong>Design targets only:</strong> These figures are approximate design targets rather than guaranteed final storage requirements. Actual usable capacity depends on your USB drive, and applications vary in size.</p>
+              <p><strong>Non-destructive setup:</strong> Use a reliable USB 3.0 or newer drive. XOS does not automatically format, repartition or erase your USB drive.</p>
+            </div>
+          </div>
+
+          <!-- Structured Breakdown Table -->
+          <div class="table-card">
+            <table class="data-table">
+              <caption>Planned 32 GB USB Storage Breakdown</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Target allocation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>XOS core</td>
+                  <td>Up to approximately 5 GB</td>
+                </tr>
+                <tr>
+                  <td>Applications and personal data</td>
+                  <td>Approximately 22 GB</td>
+                </tr>
+                <tr>
+                  <td>Free space and reserve</td>
+                  <td>Approximately 5 GB</td>
+                </tr>
+                <tr class="table-total">
+                  <td>Total target</td>
+                  <td>32 GB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Application Compatibility ===================== -->
+    <section id="compatibility" class="section-alt" aria-labelledby="compat-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Application Compatibility</span>
+          <h2 id="compat-title">Your applications. With fewer limitations.</h2>
+          <p>XOS aims to launch compatible Windows <code>.exe</code> applications from your USB drive. Because Windows software behaves differently depending on how it was built, not every Windows application can run portably.</p>
+        </div>
+
+        <div class="modes-grid reveal">
+          <article class="mode-card">
+            <span class="mode-badge mode-native">Mode 01</span>
+            <h3>Native Portable</h3>
+            <p>Applications that already support portable operation and store their configuration and user data directly inside a custom folder on the USB drive.</p>
+          </article>
+
+          <article class="mode-card">
+            <span class="mode-badge mode-managed">Mode 02</span>
+            <h3>Managed</h3>
+            <p>Applications that can be configured or redirected to use XOS-managed data folders on the USB drive, where technically possible.</p>
+          </article>
+
+          <article class="mode-card">
+            <span class="mode-badge mode-standard">Mode 03</span>
+            <h3>Standard Windows</h3>
+            <p>Applications that require normal Windows installation or deep operating system integration and cannot be moved cleanly between machines.</p>
+          </article>
+        </div>
+
+        <div class="compat-details reveal">
+          <div class="compat-box">
+            <h3>Why some applications cannot run portably</h3>
+            <p>Applications that depend on any of the following system components may not work portably or may behave inconsistently across computers:</p>
+            <ul class="bullet-grid">
+              <li>Windows background services</li>
+              <li>Kernel or device drivers</li>
+              <li>Administrator permissions</li>
+              <li>System-wide registry modifications</li>
+              <li>Anti-cheat components</li>
+              <li>Machine-specific configuration</li>
+              <li>System-level installation</li>
+            </ul>
+          </div>
+
+          <div class="compat-box">
+            <h3>Planned compatibility guidance</h3>
+            <p>XOS is planned to surface clear compatibility classifications so users know what to expect before relying on an application across PCs:</p>
+            <ul class="status-list">
+              <li><span class="status-pill full">Fully portable</span> Runs directly from USB with self-contained data.</li>
+              <li><span class="status-pill mostly">Mostly portable</span> Runs with XOS-managed folders; minor host traces possible.</li>
+              <li><span class="status-pill partial">Partially portable</span> Requires host runtime components or re-login per PC.</li>
+              <li><span class="status-pill none">Not portable</span> Depends on drivers, services or system installation.</li>
+            </ul>
+            <p class="compat-disclaimer">XOS does not promise that every Windows <code>.exe</code> will work, nor that all credentials or settings can move between computers. Some applications may still leave files or settings on the host computer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Technical Architecture ===================== -->
+    <section id="documentation" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Documentation &amp; Architecture</span>
+          <h2 id="arch-title">Targeted technology stack.</h2>
+          <p>The current development plan targets standard, well-documented Windows and .NET technologies. Technologies below represent the planned architecture and are implemented progressively across development phases.</p>
+        </div>
+
+        <div class="arch-grid reveal">
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>C#</h3>
+              <span class="arch-tag">Planned Core</span>
+            </div>
+            <p>Main programming language used to build the core XOS workspace logic and application management.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>.NET 10</h3>
+              <span class="arch-tag">Targeted Runtime</span>
+            </div>
+            <p>Modern application framework targeted for running XOS on Windows computers.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>WPF / XAML</h3>
+              <span class="arch-tag">Targeted UI</span>
+            </div>
+            <p>Desktop user interface framework used to render the XOS desktop shell, windows and controls.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>MVVM</h3>
+              <span class="arch-tag">Architecture</span>
+            </div>
+            <p>Model-View-ViewModel pattern separating interface layout from workspace logic for maintainability.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>SQLite</h3>
+              <span class="arch-tag">Targeted Storage</span>
+            </div>
+            <p>Lightweight, file-based local database for structured application metadata and workspace records.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>JSON</h3>
+              <span class="arch-tag">Configuration</span>
+            </div>
+            <p>Human-readable configuration files for storing user preferences, themes and shortcuts on the USB drive.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>WebView2</h3>
+              <span class="arch-tag">Targeted Browser</span>
+            </div>
+            <p>Microsoft Edge WebView2 control planned to power the integrated browser with USB-stored profile data where possible.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>Serilog</h3>
+              <span class="arch-tag">Targeted Logging</span>
+            </div>
+            <p>Structured diagnostic logging to help troubleshoot startup, USB path detection and application launches.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-top">
+              <h3>Windows Batch</h3>
+              <span class="arch-tag">Launcher</span>
+            </div>
+            <p>Simple <code>Start.bat</code> startup launcher allowing users to start XOS cleanly from any drive letter.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Development Roadmap ===================== -->
+    <section id="roadmap" class="section-alt" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Development Roadmap</span>
+          <h2 id="roadmap-title">Planned development phases.</h2>
+          <p>XOS is organized into ten sequential development phases leading toward v1.0. All phases below describe the planned development roadmap.</p>
+        </div>
+
+        <ol class="roadmap-grid reveal">
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 1</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Foundation</h3>
+            <ul>
+              <li>Core application</li>
+              <li>USB detection</li>
+              <li>Configuration system</li>
+              <li>Startup launcher</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 2</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Desktop Environment</h3>
+            <ul>
+              <li>Desktop interface</li>
+              <li>Window management</li>
+              <li>Taskbar</li>
+              <li>Start menu</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 3</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>File Explorer</h3>
+            <ul>
+              <li>File navigation</li>
+              <li>Personal folders</li>
+              <li>File operations</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 4</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Application Manager</h3>
+            <ul>
+              <li>Add applications</li>
+              <li>Application shortcuts</li>
+              <li>Application categories</li>
+              <li>Launch configuration</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 5</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Portable Runtime</h3>
+            <ul>
+              <li>Application data management</li>
+              <li>Compatibility detection</li>
+              <li>Portable application handling</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 6</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Browser</h3>
+            <ul>
+              <li>WebView2 integration</li>
+              <li>Browser interface</li>
+              <li>USB-based browser data where possible</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 7</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Personalization</h3>
+            <ul>
+              <li>Themes</li>
+              <li>Desktop settings</li>
+              <li>Interface customization</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 8</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Backup and Updates</h3>
+            <ul>
+              <li>Backup system</li>
+              <li>Restore system</li>
+              <li>Update handling</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 9</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>Testing</h3>
+            <ul>
+              <li>Compatibility tests</li>
+              <li>Stability tests</li>
+              <li>USB testing</li>
+              <li>Different Windows PC testing</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-head">
+              <span class="phase-num">Phase 10</span>
+              <span class="phase-status">Planned</span>
+            </div>
+            <h3>XOS v1.0</h3>
+            <ul>
+              <li>Final improvements</li>
+              <li>Bug fixes</li>
+              <li>Documentation</li>
+              <li>Release preparation</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== Requirements & Important Information ===================== -->
+    <section id="requirements" aria-labelledby="req-title">
+      <div class="container">
+        <div class="req-info-grid reveal">
+          <!-- Requirements -->
+          <div>
+            <div class="section-head" style="margin-bottom: 1.75rem;">
+              <span class="eyebrow">Requirements</span>
+              <h2 id="req-title">Initial target requirements.</h2>
+              <p>Exact Windows version and hardware requirements should be confirmed against the actual build published on GitHub Releases.</p>
+            </div>
+
+            <ul class="req-list">
+              <li>
+                <strong>Windows computer</strong>
+                <span>An existing Windows installation on the host computer.</span>
+              </li>
+              <li>
+                <strong>USB drive (32 GB recommended)</strong>
+                <span>Sized around the 32 GB target layout (~5 GB core, ~22 GB apps/data, ~5 GB reserve).</span>
+              </li>
+              <li>
+                <strong>USB 3.0 or newer connection recommended</strong>
+                <span>Recommended for responsive file access and application loading.</span>
+              </li>
+              <li>
+                <strong>Sufficient free storage</strong>
+                <span>Enough available capacity for your chosen applications and personal files.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Important Information -->
+          <div>
+            <div class="section-head" style="margin-bottom: 1.75rem;">
+              <span class="eyebrow">Important Information</span>
+              <h2>Limitations &amp; safety notices.</h2>
+              <p>Please read these practical limitations before using a portable workspace across host computers.</p>
+            </div>
+
+            <div class="notice-stack">
+              <article class="notice-item">
+                <h3>XOS requires Windows</h3>
+                <p>XOS runs on top of an existing Windows installation. It is not a bootable operating system.</p>
+              </article>
+
+              <article class="notice-item">
+                <h3>Application compatibility varies</h3>
+                <p>Not every Windows application supports portable operation. Some applications require installation, administrator access or system components.</p>
+              </article>
+
+              <article class="notice-item">
+                <h3>Host computer limitations</h3>
+                <p>Some applications may still write files or settings to the host computer. XOS cannot guarantee that no traces are left behind.</p>
+              </article>
+
+              <article class="notice-item">
+                <h3>USB safety</h3>
+                <p>Always safely eject your USB drive when finished. Keep regular backups of important files because USB drives can fail or become corrupted.</p>
+              </article>
+
+              <article class="notice-item">
+                <h3>Account and browser data</h3>
+                <p>Some accounts, credentials and application settings may be tied to a specific computer or Windows user account. Reauthentication may be necessary when changing computers.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Final Download Section ===================== -->
+    <section id="download" class="download-section section-alt" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-panel reveal">
+          <span class="eyebrow">Official Releases</span>
+          <h2 id="download-title">Take your workspace with you.</h2>
+          <p>Get XOS and explore a portable Windows workspace designed to move with you.</p>
+
+          <div class="download-actions">
+            <a class="win-btn-link" href="https://github.com/XodeonLabsBE/XOS/releases" target="_blank" rel="noopener noreferrer" aria-label="Download for Windows on GitHub Releases">
+              <img src="assets/windows-button.png" alt="Download for Windows" width="240" height="56">
+            </a>
+
+            <a class="btn btn-secondary btn-lg" href="https://github.com/XodeonLabsBE/XOS" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              View on GitHub
+            </a>
+          </div>
+
+          <p class="download-footnote">All downloads are hosted exclusively on the official GitHub Releases page.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#home" aria-label="XOS — The Portable OS back to top">
+            <img src="assets/xos-logo.svg" alt="" width="32" height="32">
+            <span class="brand-text">
+              <span class="brand-name">XOS</span>
+              <span class="brand-tag">The Portable OS</span>
+            </span>
+          </a>
+          <p>A portable Windows workspace designed around a 32 GB USB drive so your desktop, files, settings and supported applications travel with you.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Website navigation">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#documentation">Documentation</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="GitHub project links">
+          <h4>GitHub</h4>
+          <ul>
+            <li><a href="https://github.com/XodeonLabsBE/XOS" target="_blank" rel="noopener noreferrer">Repository</a></li>
+            <li><a href="https://github.com/XodeonLabsBE/XOS/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/XodeonLabsBE/XOS/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> XOS — The Portable OS (XodeonLabsBE). All rights reserved.</span>
+        <span>Portable Windows Workspace</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
