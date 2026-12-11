@@ -1,5 +1,7 @@
 # XOS — The Portable OS
 
+## [Visit our website by clicking here](https://xos.xodeonlabs.be)
+
 A portable Windows workspace that you can carry on a USB drive. Take your own desktop, settings, files and supported applications with you.
 
 ## [Download](https://github.com/XodeonLabsBE/XOS/releases)
